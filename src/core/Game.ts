@@ -1,10 +1,12 @@
 /** Composition root: ถือ state ก้อนเดียว ประกอบ manager และเดินเวลา */
-import { ITEMS, type EvChoice, type Fx } from './content';
+import { blocksBath } from './bath';
+import { ITEMS, OBJS, type EvChoice, type Fx } from './content';
 import { EventBus } from './EventBus';
 import type { Furn, GameState, Look, Npc } from './types';
 import { chance, clamp, fmt } from './util';
 import { ActionManager } from '../systems/ActionManager'; import { CareerManager } from '../systems/CareerManager'; import { CharacterManager, newPlayer } from '../systems/CharacterManager';
-import { EconomyManager } from '../systems/EconomyManager'; import { MissionManager } from '../systems/MissionManager'; import { NeedsManager } from '../systems/NeedsManager'; import { NPCManager } from '../systems/NPCManager';
+import { EconomyManager } from '../systems/EconomyManager'; import { MissionManager } from '../systems/MissionManager'; import { NeedsManager } from '../systems/NeedsManager'; import { HotelManager } from '../systems/HotelManager';
+import { NPCManager } from '../systems/NPCManager';
 import { RelationshipManager } from '../systems/RelationshipManager'; import { SaveManager, VERSION } from '../systems/SaveManager'; import { TimeManager } from '../systems/TimeManager'; import { TrafficManager } from '../systems/TrafficManager';
 import { VehicleManager, type DriveInput } from '../systems/VehicleManager'; import { WeatherManager } from '../systems/WeatherManager'; import { WorldManager } from '../systems/WorldManager';
 import { TransitManager } from '../systems/TransitManager'; import { CrowdManager } from '../systems/CrowdManager'; import { CombatManager } from '../systems/CombatManager'; import { StoryManager } from '../systems/StoryManager';
@@ -15,18 +17,20 @@ export class Game {
   /** ความเร็วเดินของผู้เล่น (วิวเป็นคนตั้ง) และที่นั่ง/เตียงที่มี NPC ใช้อยู่ */
   playerSpeed = 0; occupied = new Map<string, string>();
   world = new WorldManager(this); time = new TimeManager(this); chars = new CharacterManager(this); needs = new NeedsManager(this); weather = new WeatherManager(this); eco = new EconomyManager(this); rels = new RelationshipManager(this);
-  npcs = new NPCManager(this); career = new CareerManager(this); traffic = new TrafficManager(this); transit = new TransitManager(this); vehicles = new VehicleManager(this); crowd = new CrowdManager(this); combat = new CombatManager(this); story = new StoryManager(this); missions = new MissionManager(this); actions = new ActionManager(this); save = new SaveManager(this);
+  npcs = new NPCManager(this); career = new CareerManager(this); traffic = new TrafficManager(this); transit = new TransitManager(this); vehicles = new VehicleManager(this); crowd = new CrowdManager(this); combat = new CombatManager(this); story = new StoryManager(this); missions = new MissionManager(this); actions = new ActionManager(this); save = new SaveManager(this); hotel = new HotelManager(this);
 
   create(o: { name: string; gender: 'm' | 'f' | 'x'; age: number; look: Look; traits: string[]; goal: string }) {
     const s: GameState = { v: VERSION, seed: 1, time: 7 * 60, player: newPlayer(o), npcs: NPCManager.create(this.world.npcHomes, (type, i) => { const l = this.world.places.filter(p => p.type === type && !p.gen); return l[i % l.length]?.id; }), rels: {}, npcRels: {}, weather: { kind: 'clear', until: 7 * 60 + 400, temp: 27, next: 'cloudy' }, stats: {}, visited: ['home_room'], appts: [], missions: [], doneMissions: [], storyIdx: 0, goalIdx: 0, gig: null, gigOffers: [], msgs: [], news: [], ledger: [], market: EconomyManager.freshMarket(), bills: { rent: 0, util: 0, loan: 0, overdue: 0, next: 3 }, later: [], story: { step: 0, on: false, t: 0, base: 0 }, zones: ['PHY'], wanted: 0, heat: 0, weapons: {}, weapon: 'fist', taken: [], busted: 0, wasted: 0, counters: { id: 1, lastEvent: 7 * 60, lastDay: 0 }, festival: { day: 1, place: 'park' }, settings: this.s?.settings ?? { sound: true, music: true, quality: 1, autonomy: true } };
     this.s = s; this.eco.rollGoods(); this.start(s, true); this.npcs.settle(); this.missions.begin();
     this.msg('ลุงชัย เจ้าของห้อง', 'ยินดีต้อนรับสู่กรุงเทพ ค่าห้องวันละ 350 เก็บทุกสามวันนะ ออกมาหน้าตึกหน่อย ลุงรออยู่');
   }
-  start(s: GameState, fresh = false) { this.s = s; this.actions.queue = []; this.actions.current = null; this.pauses.clear(); this.way = null; this.occupied.clear(); this.started = true; if (!fresh) this.furnOf(s.player.home); this.bus.emit('load', undefined); if (s.gig) this.waypoint(s.gig.picked ? s.gig.to : s.gig.from); }
+  start(s: GameState, fresh = false) { this.s = s; this.actions.queue = []; this.actions.current = null; this.pauses.clear(); this.way = null; this.occupied.clear(); this.started = true; if (!fresh) { const ok = (id: string | null | undefined) => !id || this.world.byId.has(id); if (!ok(s.player.place)) s.player.place = 'guesthouse'; for (const n of s.npcs) if (!ok(n.place)) n.place = n.home; if (s.gig && (!ok(s.gig.from) || !ok(s.gig.to))) s.gig = null; this.tidyHomes(); } this.bus.emit('load', undefined); if (s.gig) this.waypoint(s.gig.picked ? s.gig.to : s.gig.from); }
 
   has(trait: string) { return this.s.player.traits.includes(trait); }
   stat(k: string, n = 1) { this.s.stats[k] = (this.s.stats[k] ?? 0) + n; this.bus.emit('stat', { key: k, n }); }
   furnOf(home: string): Furn[] { const p = this.world.byId.get(home)!; return (this.s.player.furn[home] ??= EconomyManager.furnDefault(p.tpl!)); }
+  /** เซฟเก่า: สุขภัณฑ์ย้ายไปอยู่ห้องน้ำแยก และขยับของที่ขวางประตูห้องน้ำ */
+  private tidyHomes() { this.furnOf(this.s.player.home); const F = this.s.player.furn; for (const id in F) { const p = this.world.byId.get(id); if (!p) continue; F[id] = F[id].filter(f => f.id !== 'toilet' && f.id !== 'shower'); const I = this.world.interior(p); for (const f of [...F[id]]) { const o = OBJS[f.id]; if (!o) { F[id].splice(F[id].indexOf(f), 1); continue; } const q = f.r % 180 !== 0, [w, d] = o.size; if (o.solid === false || !blocksBath(I, f.x, f.z, q ? d : w, q ? w : d)) continue; F[id].splice(F[id].indexOf(f), 1); const s = this.eco.freeSpot(id, f.id); if (s) F[id].push({ id: f.id, ...s }); else this.s.player.money += Math.round((o.price ?? 0) * 0.5); } } }
   news(text: string) { const n = this.s.news; n.unshift({ t: this.s.time, text }); n.length = Math.min(n.length, 40); }
   msg(from: string, text: string) { const m = this.s.msgs; m.unshift({ t: this.s.time, from, text, read: false }); m.length = Math.min(m.length, 40); this.bus.emit('phone', undefined); }
   waypoint(place: string | null) { const p = place ? this.world.byId.get(place) : null; this.way = p ? { place: p.id, x: p.door[0], z: p.door[1] } : null; }

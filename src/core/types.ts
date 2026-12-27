@@ -40,7 +40,12 @@ export interface Appt { id: number; npc: string; place: string; time: number; ki
 export interface Mission { id: string; kind: 'story' | 'goal' | 'wish' | 'favor'; title: string; desc: string; m: string; n: number; base: number; money: number; happy: number; npc?: string; item?: string; due?: number }
 export interface Gig { id: number; from: string; to: string; pay: number; due: number; picked: boolean; what: string }
 export interface Msg { t: number; from: string; text: string; read: boolean }
+export interface Guest { name: string; kind: string; look: number; nights: number; mood: number; ask: { k: string; until: number } | null; pay: number; chats: number }
+export interface HotelRoom { lv: number; theme: string; dirt: number; guest: Guest | null }
+/** เกสต์เฮาส์ของผู้เล่น (ไม่มีจนกว่าจะเซ้ง) */
+export interface Hotel { open: boolean; tier: number; maid: boolean; stars: number[]; rooms: HotelRoom[]; earned: number; served: number }
 export interface GameState {
+  hotel?: Hotel; god?: boolean; cheated?: boolean;
   v: number; seed: number; time: number; player: Player; npcs: Npc[]; rels: Dict<Rel>; npcRels: Dict<{ f: number; r: number; dating?: boolean; tag?: string }>;
   weather: { kind: WeatherKind; until: number; temp: number; next: WeatherKind };
   stats: Dict; visited: string[]; appts: Appt[]; missions: Mission[]; doneMissions: string[]; storyIdx: number; goalIdx: number; story: { step: number; on: boolean; t: number; base: number }; zones: string[]; wanted: number; heat: number; weapons: Dict; weapon: string; taken: string[]; busted: number; wasted: number;
@@ -60,7 +65,9 @@ export interface ActivityDef {
 export interface ObjectDef { name: string; model: string; tier?: number; size: [number, number]; use: string; dist?: number; seat?: boolean; solid?: boolean; staff?: boolean; acts: string[]; homeActs?: string[]; price?: number; cat?: string }
 /** วัตถุที่วางอยู่จริงในโลก (ในอาคารหรือกลางแจ้ง) */
 export interface WorldObj { uid: string; type: string; def: ObjectDef; x: number; z: number; r: number; outdoor: boolean; ref?: string }
-export interface Interior { w: number; d: number; wall: string; floor: string; light?: string; objects: [string, number, number, number][] }
+/** ห้องน้ำที่ต่อออกไปด้านข้าง: side = ซ้าย/ขวา, z0..z0+len = ช่วงตามแนวลึก */
+export interface Bath { side: number; z0: number; len: number; showers: number }
+export interface Interior { bath?: Bath; w: number; d: number; wall: string; floor: string; light?: string; objects: [string, number, number, number][] }
 export interface PlaceDef {
   id: string; name: string; type: string; tpl?: string; near?: [number, number]; w?: number; d?: number; h?: number; yard?: boolean; secret?: boolean;
   open?: number; close?: number; outdoor?: boolean; area?: number[]; entry?: [number, number]; home?: { rent: number; price: number; desc: string };

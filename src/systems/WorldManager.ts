@@ -1,4 +1,6 @@
 /** ผังกรุงเทพ: วางอาคารเลียบถนนโค้ง ประตู วัตถุกลางแจ้ง ที่จอดรถ ย่านที่ล็อก และการชน — ไม่มี three.js */
+import { climb, LANDMARK_SOLIDS, reliefAt } from '../core/relief';
+import { bathObjects, splitBath } from '../core/bath';
 import { INTERIORS, OBJS, PLACES, STOPS, WINS } from '../core/content';
 import { dress } from '../core/dress';
 import { BRANDS, genInterior, KIND, kindFor } from '../core/interiorGen';
@@ -47,10 +49,13 @@ export class WorldManager {
       if (!best) throw new Error('หาแปลงไม่ได้ ' + d.id); this.put(best); this.add({ ...d, door: toWorld(best, 0, best.d / 2 + 1.4), box: best, yaw: best.rot, district: this.districtAt(best.cx, best.cz) });
     }
     this.fill(); this.assign(); this.furnishStreets();
-    for (const b of this.solids) { const r = Math.hypot(b.w, b.d) / 2 + 3; for (let x = Math.floor((b.cx - r) / CELL); x <= Math.floor((b.cx + r) / CELL); x++) for (let z = Math.floor((b.cz - r) / CELL); z <= Math.floor((b.cz + r) / CELL); z++) { const k = x * 4096 + z; (this.cells.get(k) ?? this.cells.set(k, []).get(k)!).push(b); } }
+    this.solids.push(...LANDMARK_SOLIDS); for (const b of this.solids) this.index(b);
     // ด่านกั้นย่าน
     for (const e of NET.edges) { let a = this.districtAt(e.pts[0][0], e.pts[0][1]); for (let s = 3; s < e.len; s += 3) { const q = NET.along(e, s), b = this.districtAt(q.x, q.z); if (b !== a) { this.gates.push({ x: q.x, z: q.z, yaw: Math.atan2(q.tx, q.tz), w: e.w, a, b }); a = b; } } }
   }
+  private index(b: Box) { const r = Math.hypot(b.w, b.d) / 2 + 3; for (let x = Math.floor((b.cx - r) / CELL); x <= Math.floor((b.cx + r) / CELL); x++) for (let z = Math.floor((b.cz - r) / CELL); z <= Math.floor((b.cz + r) / CELL); z++) { const k = x * 4096 + z; (this.cells.get(k) ?? this.cells.set(k, []).get(k)!).push(b); } }
+  /** ลำต้นไม้และเสา (ตำแหน่งมาจากฝั่งภาพ) */
+  trunk(x: number, z: number, r: number) { const b: Box = { cx: x, cz: z, w: r * 2, d: r * 2, rot: 0, h: 0 }; const X = Math.floor(x / CELL), Z = Math.floor(z / CELL); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if ((i === 0 || Math.floor((x + i * 1.5) / CELL) !== X) && (j === 0 || Math.floor((z + j * 1.5) / CELL) !== Z)) { const k = (X + i) * 4096 + Z + j; (this.cells.get(k) ?? this.cells.set(k, []).get(k)!).push(b); } }
   private add(p: Place) { if (this.byId.has(p.id)) throw new Error('สถานที่ซ้ำ ' + p.id); this.places.push(p); this.byId.set(p.id, p); if (p.box) this.solids.push(p.box); }
   /** อาคารเติมเมืองทั้งสองฝั่งถนน ทุกหลังเข้าได้ */
   private fill() {
@@ -73,6 +78,7 @@ export class WorldManager {
     spread('noodle', 2, 120, main, (i, p) => ['ก๋วยเตี๋ยวไก่ตุ๋น', 'ข้าวมันไก่', 'ข้าวแกงป้านา', 'ก๋วยจั๊บญวน'][i % 4] + ' ' + ZONES[p.district].short, i => 'eat' + i, { open: 6, close: 23 });
     spread('bank', 1, 200, main, () => 'ธนาคารสยามรุ่งเรือง สาขาย่อย', i => 'bank' + (i + 2), { open: 8, close: 18 }); spread('gym', 1, 250, main, (_, p) => 'ฟิตเนส ' + ZONES[p.district].short, i => 'gym' + (i + 2), { open: 6, close: 23 });
     spread('cafe', 1, 200, main, (_, p) => 'คาเฟ่ ' + ZONES[p.district].short, i => 'cafe' + (i + 2), { open: 7, close: 21 }); spread('garage', 1, 250, main, (_, p) => 'อู่ซ่อม–พ่นสี ' + ZONES[p.district].short, i => 'garage' + (i + 2), { open: 0, close: 24 });
+    { const p = gens.filter(p => p.gen?.kind === 'hotel' && p.district === 'PHY')[0] ?? gens.filter(p => p.gen && p.district === 'PHY')[0]; this.byId.delete(p.id); p.gen = undefined; Object.assign(p, { id: 'guesthouse', type: 'guesthouse', tpl: 'guesthouse', name: 'เกสต์เฮาส์รางน้ำ', seed: 7, open: 0, close: 24 }); p.box!.h = Math.min(p.box!.h, 14); this.byId.set(p.id, p); }
     for (const z in ZONES) { const l = gens.filter(p => p.gen && p.district === z && (p.gen.kind === 'house' || p.gen.kind === 'apt')), n = z === 'PHY' ? 9 : 5; for (let i = 0; i < Math.min(n, l.length); i++) { const p = l[Math.floor(i * l.length / n)]; this.byId.delete(p.id); p.id = 'nh' + this.npcHomes.length; p.type = 'npchome'; p.npcHome = true; p.name = 'บ้านเลขที่ ' + (11 + this.npcHomes.length * 7) + ' ' + NET.nearest(p.door[0], p.door[1])!.e.name.replace('ถนน', ''); this.byId.set(p.id, p); this.npcHomes.push(p.id); } }
   }
   private obj(type: string, x: number, z: number, rot = 0, solid = true, ref?: string) { const def = OBJS[type]; if (!def) throw new Error('ไม่รู้จักวัตถุ ' + type); this.outdoor.push({ uid: 'o' + this.n++, type, def, x, z, r: rot * 180 / Math.PI, outdoor: true, ref }); if (solid && def.solid !== false) this.solids.push({ cx: x, cz: z, w: def.size[0], d: def.size[1], rot, h: 1 }); }
@@ -96,7 +102,7 @@ export class WorldManager {
       if (r() < (e.soi ? 0.5 : 0.34) && s > 18 && s < e.len - 18) { const v = r(), model = v < 0.13 ? 'bicycle' : v < 0.36 ? 'scooter' : v < 0.5 ? 'moto' : v < 0.68 ? 'hatch' : v < 0.82 ? 'sedan' : v < 0.93 ? 'pickup' : ['SUK', 'SIAM', 'SLM'].includes(D) ? 'sport' : 'van', o = e.w / 2 - (['bicycle', 'scooter', 'moto'].includes(model) ? 0.75 : 1.15), X = q.x + nx * o, Z = q.z + nz * o; if (!this.used.some(u => dist(u[0], u[1], X, Z) < 5.5) && !this.gen_cross(X, Z, e)) this.parking.push({ id: 'pk' + pid++, x: X, z: Z, yaw: Math.atan2(q.tx, q.tz) + (side < 0 ? Math.PI : 0), model, color: ['#e8e4da', '#2b2f36', '#a8323a', '#4f6f9a', '#c9ced0', '#e0a03c', '#5a8a72'][Math.floor(r() * 7)] }); }
     } }
     // สวนสาธารณะ
-    for (const p of this.places) if (p.outdoor && p.area) { const [x0, z0, x1, z1] = p.area, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, L = LANDMARKS.find(l => dist(l.at[0], l.at[1], cx, cz) < 9), b: Box = { cx, cz, w: L?.size[0] ?? x1 - x0, d: L?.size[1] ?? z1 - z0, rot: (L?.r ?? 0) * Math.PI / 180, h: 0 }, O = (t: string, u: number, v: number, a = 0, solid = true) => { const [x, z] = toWorld(b, u, v); this.obj(t, x, z, b.rot + a, solid); }; this.lots.push(b); const W = b.w / 2, H = b.d / 2;
+    for (const p of this.places) if (p.outdoor && p.area) { const [x0, z0, x1, z1] = p.area, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, L = LANDMARKS.find(l => dist(l.at[0], l.at[1], cx, cz) < 9), b: Box = { cx, cz, w: L?.size[0] ?? x1 - x0, d: L?.size[1] ?? z1 - z0, rot: (L?.r ?? 0) * Math.PI / 180, h: 0 }, O = (t: string, u: number, v: number, a = 0, solid = true) => { let [x, z] = toWorld(b, u, v); const wet = (m: number) => LANDMARK_SOLIDS.some(q => inBox(q, x, z, m)); if (wet(0.5)) { if (t === 'o_fountain') return; const l = Math.hypot(u, v) || 1, d = toWorld(b, u / l, v / l), dx = d[0] - b.cx, dz = d[1] - b.cz; for (let i = 0; i < 120 && wet(0.5); i++) { x += dx * 0.4; z += dz * 0.4; } if (t === 'o_pier') a = Math.atan2(u, v); } this.obj(t, x, z, b.rot + a, solid); }; this.lots.push(b); const W = b.w / 2, H = b.d / 2;
       if (p.id === 'beach') { for (let i = -4; i <= 4; i++) O(i % 2 ? 'o_bench' : 'o_pier', i * 11, 5, i % 2 ? 0 : 0); O('o_vending', 26, -5); O('o_yoga', -30, -3); O('o_jog', 0, -6); O('o_cart', 38, -5); continue; }
       if (p.id !== 'park_lum' && p.id !== 'park_ben') O('o_fountain', 0, 0); for (const [u, v, a] of [[-0.35, -0.3, 0], [0.35, -0.3, 0], [-0.35, 0.32, Math.PI], [0.35, 0.32, Math.PI], [-0.6, 0.05, Math.PI / 2], [0.6, 0.05, -Math.PI / 2]]) O('o_bench', u * W, v * H, a); O('o_yoga', -W * 0.7, -H * 0.62); O('o_yoga', W * 0.7, H * 0.62); O('o_jog', W * 0.1, H * 0.8); O('o_vending', -W * 0.15, H * 0.82); O('o_bin', W * 0.3, H * 0.84); if (p.id === 'park_lum' || p.id === 'park_ben' || p.id === 'park_bkj') { O('o_pier', W * 0.42, H * 0.12); O('o_pier', -W * 0.42, -H * 0.1); } }
   }
@@ -105,10 +111,10 @@ export class WorldManager {
   /** ผังภายในของอาคาร (มาจากข้อมูลหรือสร้างจาก seed) */
   private rooms = new Map<string, Interior>();
   /** ห้องของสถานที่ (บ้านซื้อขายใช้ของที่ผู้เล่นจัดเอง จึงไม่เติมให้) */
-  interior(p: Place): Interior { const k = p.gen ? p.gen.kind : p.tpl!, sd = (p.gen?.seed ?? p.seed ?? p.id.length * 7 + p.id.charCodeAt(p.id.length - 1)) % 997, key = k + sd; let I = this.rooms.get(key); if (!I) { I = p.gen ? genInterior(k, p.gen.seed) : INTERIORS[k] ?? genInterior(k, p.seed ?? 1); if (!p.home) I = dress(key, k, I, OBJS, sd); this.rooms.set(key, I); } return I; }
+  interior(p: Place): Interior { const k = p.gen ? p.gen.kind : p.tpl!, sd = (p.gen?.seed ?? p.seed ?? p.id.length * 7 + p.id.charCodeAt(p.id.length - 1)) % 997, key = k + sd; let I = this.rooms.get(key); if (!I) { I = p.gen || !INTERIORS[k] ? genInterior(k, p.gen?.seed ?? p.seed ?? 1) : INTERIORS[k]; if (k !== 'toilet') I = splitBath(I, OBJS); if (!p.home && k !== 'guesthouse') I = dress(key, k, I, OBJS, sd); this.rooms.set(key, I); } return I; }
   objectsIn(placeId: string): WorldObj[] {
-    const p = this.byId.get(placeId)!; if (!p.box) return []; const furn = p.type === 'home' ? this.g.furnOf(placeId) : this.interior(p).objects.map(([id, x, z, r]) => ({ id, x, z, r }));
-    return furn.map((f, i) => { if (!OBJS[f.id]) throw new Error('ไม่รู้จักเฟอร์นิเจอร์ ' + f.id); return { uid: 'i' + i, type: f.id, def: OBJS[f.id], x: f.x, z: f.z, r: f.r, outdoor: false }; });
+    const p = this.byId.get(placeId)!; if (!p.box) return []; const furn = p.type === 'home' ? this.g.furnOf(placeId) : [...this.interior(p).objects, ...(p.type === 'guesthouse' ? this.g.hotel.objects() : [])].map(([id, x, z, r]) => ({ id, x, z, r }));
+    const I = this.interior(p), fix = I.bath ? bathObjects(I.w, I.bath).map(([id, x, z, r]) => ({ id, x, z, r })) : []; return [...furn, ...fix].map((f, i) => { if (!OBJS[f.id]) throw new Error('ไม่รู้จักเฟอร์นิเจอร์ ' + f.id); return { uid: 'i' + i, type: f.id, def: OBJS[f.id], x: f.x, z: f.z, r: f.r, outdoor: false }; });
   }
   isOpen(p: Place, t = this.g.s.time) { if (p.open === undefined) return true; const h = (t % 1440) / 60; return (h >= p.open && h < p.close!) || h + 24 < p.close!; }
   isSacred(x: number, z: number) { return this.sacred.some(b => inBox(b, x, z, 1)); }
@@ -123,6 +129,24 @@ export class WorldManager {
   }
   /** เส้นทางเดินเท้าเลียบทางเท้า */
   walkPath(ax: number, az: number, bx: number, bz: number): P2[] {
+    const p = this.sidewalk(ax, az, bx, bz), A = this.precinct(ax, az), B = this.precinct(bx, bz); if (B && p.length > 1) { const l = p[p.length - 2]; p.splice(p.length - 1, 1, ...this.cached(l[0], l[1], bx, bz)); } else if (B) return this.cached(ax, az, bx, bz); if (A && p.length > 1) p.splice(0, 1, ...this.cached(ax, az, p[0][0], p[0][1])); return p;
+  }
+  /** อยู่ในเขตแลนด์มาร์กที่มีกำแพงหรือของแข็ง ต้องหาทางเดินอ้อมจริง */
+  private precinct(x: number, z: number) { for (const l of LANDMARKS) if (Math.abs(l.at[0] - x) + Math.abs(l.at[1] - z) < l.size[0] + l.size[1] && inBox({ cx: l.at[0], cz: l.at[1], w: l.size[0], d: l.size[1], rot: l.r * Math.PI / 180, h: 1 }, x, z)) return true; return false; }
+  private legs = new Map<string, P2[]>();
+  private cached(ax: number, az: number, bx: number, bz: number): P2[] { const k = [ax, az, bx, bz].map(v => Math.round(v / 2)).join(); let p = this.legs.get(k); if (!p) { if (this.legs.size > 400) this.legs.clear(); p = dist(ax, az, bx, bz) < 130 ? this.footPath(ax, az, bx, bz) ?? [[bx, bz]] : [[bx, bz]]; this.legs.set(k, p); } return p.map(q => [q[0], q[1]] as P2); }
+  /** เดินตรงได้ไหม ไม่ชนของแข็งและไม่ข้ามขั้นสูงเกินก้าว */
+  clear(x0: number, z0: number, x1: number, z1: number, rad = 0.4, also?: (q: { x: number; z: number }) => boolean) { const l = dist(x0, z0, x1, z1), n = Math.ceil(l / 0.5); let o = { x: x0, z: z0 }; for (let i = 1; i <= n; i++) { const X = x0 + (x1 - x0) * i / n, Z = z0 + (z1 - z0) * i / n, q = { x: X, z: Z }; if (climb({ ...q }, o)) return false; if (i < n && this.collide(q, rad) || also?.({ x: X, z: Z })) return false; o = { x: X, z: Z }; } return true; }
+  /** หาทางเดินละเอียดรอบกำแพง เจดีย์ และบันได (กริด A* เฉพาะบริเวณ) */
+  footPath(ax: number, az: number, bx: number, bz: number, also?: (q: { x: number; z: number }) => boolean): P2[] | null {
+    const C = 0.8, M = 16, x0 = Math.min(ax, bx) - M, z0 = Math.min(az, bz) - M, W = Math.ceil((Math.max(ax, bx) + M - x0) / C), D = Math.ceil((Math.max(az, bz) + M - z0) / C), n = W * D; if (n > 60000) return null; const st = new Int8Array(n), H = new Float32Array(n), X = (i: number) => x0 + (i % W + 0.5) * C, Z = (i: number) => z0 + ((i / W | 0) + 0.5) * C;
+    const free = (i: number) => { if (!st[i]) { const q = { x: X(i), z: Z(i) }; st[i] = this.collide(q, 0.42) || also?.({ x: X(i), z: Z(i) }) ? 2 : NET.clearance(X(i), Z(i)) < 0 ? 3 : 1; H[i] = reliefAt(X(i), Z(i)); } return st[i] !== 2; };
+    const near = (x: number, z: number) => { const a = Math.floor((x - x0) / C), b = Math.floor((z - z0) / C), h = reliefAt(x, z); let k = -1, kd = 1e9; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const m = (b + j) * W + a + i; if (a + i < 0 || b + j < 0 || a + i >= W || b + j >= D || !free(m)) continue; const d = dist(X(m), Z(m), x, z) + Math.abs(H[m] - h) * 3; if (d < kd) { kd = d; k = m; } } return k; };
+    const s = near(ax, az), t = near(bx, bz); if (s < 0 || t < 0) return null; const G = new Float32Array(n).fill(1e9), from = new Int32Array(n).fill(-1), hp: number[] = [], hf: number[] = []; const push = (f: number, m: number) => { let i = hp.length; hp.push(m); hf.push(f); while (i) { const p = (i - 1) >> 1; if (hf[p] <= hf[i]) break; [hf[p], hf[i]] = [hf[i], hf[p]]; [hp[p], hp[i]] = [hp[i], hp[p]]; i = p; } }, pop = () => { const r = hp[0], m = hp.pop()!, f = hf.pop()!; if (hp.length) { hp[0] = m; hf[0] = f; let i = 0; for (;;) { let c = i * 2 + 1; if (c >= hp.length) break; if (c + 1 < hp.length && hf[c + 1] < hf[c]) c++; if (hf[c] >= hf[i]) break; [hf[c], hf[i]] = [hf[i], hf[c]]; [hp[c], hp[i]] = [hp[i], hp[c]]; i = c; } } return r; };
+    G[s] = 0; push(0, s); const tx = t % W, tz = t / W | 0, done = new Uint8Array(n); while (hp.length) { const c = pop(); if (c === t) break; if (done[c]) continue; done[c] = 1; const x = c % W, y = c / W | 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const i = x + a, j = y + b; if (i < 0 || j < 0 || i >= W || j >= D) continue; const m = j * W + i; if (done[m] || !free(m) || a && b && (!free(y * W + i) || !free(j * W + x))) continue; const dh = H[m] - H[c]; if (dh > 0.72 || dh < -1) continue; const g = G[c] + (a && b ? 1.414 : 1) * (st[m] === 3 ? 1.5 : 1); if (g < G[m]) { G[m] = g; from[m] = c; push(g + Math.hypot(i - tx, j - tz), m); } } }
+    if (t !== s && from[t] < 0) return null; const p: P2[] = []; for (let c = t; c !== s && c >= 0; c = from[c]) p.unshift([X(c), Z(c)]); const o: P2[] = []; let c: P2 = [ax, az]; for (let i = 0; i < p.length; i++) if (i === p.length - 1 || !this.clear(c[0], c[1], p[i + 1][0], p[i + 1][1], 0.4, also)) { o.push(p[i]); c = p[i]; } o.push([bx, bz]); return o;
+  }
+  private sidewalk(ax: number, az: number, bx: number, bz: number): P2[] {
     if (dist(ax, az, bx, bz) < 12) return [[bx, bz]]; const c = NET.centre(ax, az, bx, bz, e => (e.bridge ? 1.2 : 1)); if (c.pts.length < 2) return [[bx, bz]]; const p0 = c.pts[0], p1 = c.pts[1], side = (ax - p0[0]) * (p1[1] - p0[1]) - (az - p0[1]) * (p1[0] - p0[0]) >= 0 ? 1 : -1; const o = NET.offset(c, w => side * (w / 2 + (w < 8 ? 0.8 : 1.9)), side > 0 ? 8 : 0); o.push([bx, bz]); return o;
   }
   /** เส้นทางรถ ชิดซ้ายตามถนนไทย */

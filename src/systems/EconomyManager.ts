@@ -1,3 +1,4 @@
+import { blocksBath } from '../core/bath';
 import { BUSINESSES, CARS, INTERIORS, ITEMS, OBJS, RECIPES, STOCKS } from '../core/content';
 import type { Game } from '../core/Game';
 import type { Dict } from '../core/types';
@@ -37,7 +38,7 @@ export class EconomyManager {
   rentHome(id: string) { const h = this.g.world.byId.get(id)!, dep = this.price(h.home!.rent * 2); if (!this.spend(dep, 'มัดจำ ' + h.name)) return false; this.moveTo(id); return true; }
   buyHome(id: string) { const h = this.g.world.byId.get(id)!; if (this.p.owned.includes(id) || !this.spend(this.price(h.home!.price), 'ซื้อ ' + h.name)) return false; this.p.owned.push(id); this.g.stat('homesbought'); this.g.bus.emit('toast', { text: `${h.name} เป็นของคุณแล้ว`, icon: 'key-round', tone: 'good' }); this.g.news(`${this.p.name} ซื้อ${h.name}`); this.g.missions.check(); return true; }
   sellHome(id: string) { const h = this.g.world.byId.get(id)!, i = this.p.owned.indexOf(id); if (i < 0) return; this.p.owned.splice(i, 1); this.earn(Math.round(h.home!.price * 0.85), 'ขาย ' + h.name); }
-  moveTo(id: string) { const old = this.p.home; this.p.home = id; this.g.furnOf(id); for (const n of this.g.s.npcs) if (n.home === old) n.home = id; this.g.bus.emit('toast', { text: 'ย้ายเข้า ' + this.g.world.byId.get(id)!.name, icon: 'house', tone: 'good' }); if (this.p.place === old) this.g.enterPlace(id, true); this.g.missions.check(); }
+  moveTo(id: string) { const old = this.p.home; this.p.home = id; this.g.furnOf(id); this.g.bus.emit('home', id); for (const n of this.g.s.npcs) if (n.home === old) n.home = id; this.g.bus.emit('toast', { text: 'ย้ายเข้า ' + this.g.world.byId.get(id)!.name, icon: 'house', tone: 'good' }); if (this.p.place === old) this.g.enterPlace(id, true); this.g.missions.check(); }
   buyFurn(id: string) { const o = OBJS[id]; if (!this.spend(this.price(o.price!), 'ซื้อ' + o.name)) return false; this.g.stat('furnbought'); return true; }
   refundFurn(id: string) { this.earn(Math.round((OBJS[id].price ?? 0) * 0.5), 'ขาย' + OBJS[id].name); }
   /** สั่งจากร้าน ลด 15% ส่งถึงบ้านและหาที่วางให้เอง */
@@ -47,7 +48,7 @@ export class EconomyManager {
   }
   freeSpot(home: string, id: string): { x: number; z: number; r: number } | null {
     const I = INTERIORS[this.g.world.byId.get(home)!.tpl!], S = (t: string, r: number) => { const [w, d] = OBJS[t].size, q = r % 180 !== 0; return q ? [d, w] : [w, d]; }, all = this.g.furnOf(home);
-    const fits = (x: number, z: number, r: number) => { const [w, d] = S(id, r); if (Math.abs(x) + w / 2 > I.w / 2 || Math.abs(z) + d / 2 > I.d / 2 || (Math.abs(x) < w / 2 + 0.8 && z + d / 2 > I.d / 2 - 1.6)) return false; return all.every(f => { if (OBJS[f.id].solid === false && OBJS[id].solid !== false) return true; const [a, b] = S(f.id, f.r); return Math.abs(f.x - x) >= (a + w) / 2 + 0.05 || Math.abs(f.z - z) >= (b + d) / 2 + 0.25; }); };
+    const fits = (x: number, z: number, r: number) => { const [w, d] = S(id, r); if (Math.abs(x) + w / 2 > I.w / 2 || Math.abs(z) + d / 2 > I.d / 2 || (Math.abs(x) < w / 2 + 0.8 && z + d / 2 > I.d / 2 - 1.6)) return false; if (OBJS[id].solid !== false && blocksBath(I, x, z, w, d)) return false; return all.every(f => { if (OBJS[f.id].solid === false && OBJS[id].solid !== false) return true; const [a, b] = S(f.id, f.r); return Math.abs(f.x - x) >= (a + w) / 2 + 0.05 || Math.abs(f.z - z) >= (b + d) / 2 + 0.25; }); };
     const [w, d] = OBJS[id].size; for (let x = -I.w / 2 + w / 2; x <= I.w / 2 - w / 2; x += 0.2) if (fits(x, -I.d / 2 + d / 2, 0)) return { x, z: -I.d / 2 + d / 2, r: 0 };
     for (const r of [90, 270]) for (let z = -I.d / 2 + w / 2; z <= I.d / 2 - w / 2; z += 0.2) { const x = (r === 90 ? -1 : 1) * (I.w / 2 - d / 2); if (fits(x, z, r)) return { x, z, r }; }
     for (let z = -I.d / 2 + d / 2; z < I.d / 2; z += 0.3) for (let x = -I.w / 2 + w / 2; x < I.w / 2; x += 0.3) if (fits(x, z, 0)) return { x, z, r: 0 }; return null;

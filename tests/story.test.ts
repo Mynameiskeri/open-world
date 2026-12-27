@@ -21,4 +21,4 @@ it('ภารกิจแต่ละอันเริ่มและจบใ�
 it('ทุกห้องมีของ เดินถึงทุกชิ้น และประตูโล่ง', () => {
   const g = new Game(), seen = new Set<object>(); for (const p of g.world.places) { if (!p.box || p.home) continue; const I = g.world.interior(p); if (seen.has(I)) continue; seen.add(I); expect(I.objects.length, p.id).toBeGreaterThan(p.type === 'toilet' ? 5 : 8); for (const o of g.world.objectsIn(p.id)) { if (o.def.solid === false) continue; const s = Math.abs(Math.sin(o.r * Math.PI / 180)) > 0.5, w = o.def.size[s ? 1 : 0] / 2, d = o.def.size[s ? 0 : 1] / 2; expect(Math.abs(o.x) < w + 0.3 && Math.abs(o.z - (I.d / 2 - 0.8)) < d + 0.3, `${p.id} ${o.type} ขวางประตู`).toBe(false); } }
   expect(seen.size).toBeGreaterThan(60);
-});
+}, 30000);

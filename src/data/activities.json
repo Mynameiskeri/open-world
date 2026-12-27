@@ -109,5 +109,6 @@
 "shootrange":{"label":"ซ้อมยิงเป้า","icon":"crosshair","mins":12,"anim":"aim","need":{"fun":20,"stress":-8},"cost":200,"ff":2,"done":"range"},
 "srt":{"label":"ขึ้นรถไฟ","icon":"train-front","mins":2,"anim":"stand","start":"srt"},
 "bts":{"label":"ขึ้นรถไฟฟ้า","icon":"train-front","mins":2,"anim":"stand","start":"bts"},
-"win":{"label":"เรียกวินมอเตอร์ไซค์","icon":"bike","mins":2,"anim":"stand","start":"win"}
+"win":{"label":"เรียกวินมอเตอร์ไซค์","icon":"bike","mins":2,"anim":"stand","start":"win"},
+"hotelmgr":{"label": "ดูแลเกสต์เฮาส์", "icon": "concierge-bell", "mins": 5, "anim": "stand", "start": "hotel"}
 }

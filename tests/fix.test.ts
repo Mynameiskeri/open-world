@@ -1,0 +1,42 @@
+import { expect, it } from 'vitest';
+import { bathObjects, inBath } from '../src/core/bath';
+import { Game } from '../src/core/Game';
+import { climb, LANDMARK_SOLIDS, reliefAt } from '../src/core/relief';
+import { defaultLook } from '../src/systems/CharacterManager';
+import { cheat, CHEATS } from '../src/systems/Cheats';
+import { ASKS, INN, KINDS } from '../src/systems/HotelManager';
+import { NET } from '../src/systems/RoadNet';
+import { inBox } from '../src/systems/WorldManager';
+import { STORY } from '../src/core/content';
+const mk = () => { const g = new Game(); g.create({ name: 'เทส', gender: 'x', age: 25, look: defaultLook('m'), traits: ['active'], goal: 'worker' } as any); g.s.settings.autonomy = false; g.enterPlace = g.enterPlace.bind(g); return g; };
+const out = (g: Game, x = 1000, z = 420) => { const h = NET.nearest(x, z)!; g.s.player.place = null; Object.assign(g.s.player, { x: h.x + h.tz * (h.e.w / 2 + 2), z: h.z - h.tx * (h.e.w / 2 + 2) }); g.crowd.peds = []; g.traffic.cars = []; };
+const force = (g: Game) => { const c = g.traffic.cars.filter(c => c.kind === 'cop'), men = g.crowd.peds.filter(q => q.role === 'cop' && !q.ko).length + c.reduce((a, c) => a + (c.crew ?? 0), 0); return { men, police: c.filter(c => c.model === 'police').length, army: c.filter(c => c.model === 'army').length, tank: c.filter(c => c.model === 'tank').length }; };
+
+it('บ้านทุกหลังมีห้องน้ำแยกห้อง ไม่มีสุขภัณฑ์ในห้องหลัก', () => { const g = mk(); for (const p of g.world.places.filter(p => p.type === 'home')) { const I = g.world.interior(p); expect(I.bath, p.id).toBeTruthy(); const fix = bathObjects(I.w, I.bath!); expect(fix.some(o => o[0] === 'toilet') && fix.some(o => o[0] === 'shower')).toBe(true); for (const o of g.world.objectsIn(p.id)) if (['toilet', 'shower'].includes(o.type)) expect(inBath(I.w, I.bath, o.x, o.z), p.id).toBe(true); } });
+it('บันไดขึ้นได้ทีละขั้น แต่ปีนขอบสูงไม่ได้ และแลนด์มาร์กเดินทะลุไม่ได้', () => {
+  expect(LANDMARK_SOLIDS.length).toBeGreaterThan(20); const g = mk(); for (const b of LANDMARK_SOLIDS) { const q = { x: b.cx, z: b.cz }; expect(g.world.collide(q, 0.34), JSON.stringify(b)).toBe(true); }
+  let steps = 0, high = 0; for (const b of LANDMARK_SOLIDS) for (let a = 0; a < 6.28; a += 0.4) for (let r = 0; r < 26; r += 0.35) { const x = b.cx + Math.cos(a) * r, z = b.cz + Math.sin(a) * r, x2 = b.cx + Math.cos(a) * (r + 0.35), z2 = b.cz + Math.sin(a) * (r + 0.35), d = reliefAt(x, z) - reliefAt(x2, z2); if (d > 0.05 && d <= 0.7) { steps++; expect(climb({ x, z }, { x: x2, z: z2 })).toBe(false); } if (d > 0.8) { high++; const q = { x, z }; expect(climb(q, { x: x2, z: z2 })).toBe(true); expect(reliefAt(q.x, q.z) - reliefAt(x2, z2)).toBeLessThan(0.73); } } expect(steps).toBeGreaterThan(50); expect(high).toBeGreaterThan(10);
+});
+it('ของ ประตู จุดภารกิจ และจุดใช้งาน ไม่จมอยู่ในของแข็งของแลนด์มาร์ก', () => {
+  const g = mk(), stuck = (x: number, z: number) => LANDMARK_SOLIDS.some(b => inBox(b, x, z)); const bad: string[] = []; for (const o of g.world.outdoor) if (stuck(o.x, o.z)) bad.push(o.type + ' ' + Math.round(o.x) + ',' + Math.round(o.z)); for (const p of g.world.places) if (stuck(p.door[0], p.door[1])) bad.push(p.id);
+  for (const m of STORY) for (const id of [m.at, ...m.steps.map(s => s.at)]) if (id) { const [x, z] = g.story.at(id); if (stuck(x, z)) bad.push('story ' + id); } expect(bad).toEqual([]);
+});
+it('เดินจากถนนไปถึงประตูวัดและแลนด์มาร์กทุกแห่งโดยไม่ข้ามขั้นสูง', () => {
+  const g = mk(), bad: string[] = []; for (const p of g.world.places.filter(p => p.type === 'temple' || p.outdoor)) { const h = NET.nearest(p.door[0], p.door[1])!, path = g.world.footPath(h.x, h.z, p.door[0], p.door[1]); if (!path) bad.push(p.id); } expect(bad).toEqual([]);
+});
+it('กำลังตำรวจแต่ละดาวตรงตามที่กำหนด และไม่ยกโขยงมาเพิ่ม', () => {
+  const want = [null, { men: 1, police: 0, army: 0, tank: 0 }, { men: 2, police: 1, army: 0, tank: 0 }, { men: 4, police: 2, army: 0, tank: 0 }, { men: 5, police: 0, army: 1, tank: 0 }, { men: 5, police: 0, army: 1, tank: 1 }];
+  for (let l = 1; l <= 5; l++) { const g = mk(); out(g); g.s.god = true; g.combat.setWanted(l); const mx = { men: 0, police: 0, army: 0, tank: 0 }; for (let i = 0; i < 40 * 20; i++) { g.combat.update(0.05); g.crowd.update(0.05); g.traffic.update(0.05); g.combat.arrest = 0; g.combat.hidden = 0; g.s.wanted = l; const f = force(g); for (const k in mx) (mx as any)[k] = Math.max((mx as any)[k], (f as any)[k]); } expect(mx, 'ดาว ' + l).toEqual(want[l]); }
+}, 60000);
+it('รถตำรวจจอดห่าง ไม่พุ่งชนผู้เล่นหรือคนเดินถนน', () => { const g = mk(); out(g); g.s.god = true; let hit = 0; g.combat.runOver = () => { hit++; }; g.combat.setWanted(3); let near = 99; const n0 = g.s.stats.npchits ?? 0; for (let i = 0; i < 900; i++) { g.combat.update(0.05); g.crowd.update(0.05); g.traffic.update(0.05); g.combat.arrest = 0; g.s.wanted = 3; for (const c of g.traffic.cars) if (c.kind === 'cop' && c.v > 3) near = Math.min(near, Math.hypot(c.x - g.s.player.x, c.z - g.s.player.z)); } expect(hit).toBe(0); expect(near).toBeGreaterThan(5); void n0; }, 30000);
+it('รถ NPC เบรกให้คน หรือไม่ก็ชนล้ม ไม่วิ่งทะลุ', () => {
+  const g = mk(); out(g); const c = g.traffic.addCop(0, 0); g.traffic.cars = [c]; c.kind = 'civ'; c.model = 'sedan'; const h = NET.nearest(1000, 420)!; Object.assign(g.s.player, { x: h.x + 60, z: h.z + 60 });
+  for (const mode of ['stop', 'panic']) { const e = h.e, a = NET.along(e, 4), b = NET.along(e, 34); c.x = a.x; c.z = a.z; c.yaw = Math.atan2(b.x - a.x, b.z - a.z); c.v = 12; c.path = [[a.x, a.z], [b.x, b.z], [b.x + a.tx * 60, b.z + a.tz * 60]]; c.i = 1; c.panic = mode === 'panic' ? 9 : 0; c.rude = false; c.stuck = 0; c.dwell = 0; g.crowd.peds = []; const m = NET.along(e, 20), q = g.crowd.addThug(m.x, m.z, 0, { role: 'idle', state: 'calm', fixed: { x: m.x, z: m.z, yaw: 0 } }); let through = false; for (let i = 0; i < 90; i++) { g.crowd.folk = [q]; g.traffic.update(0.05); if (q.state !== 'down' && Math.hypot(c.x - q.x, c.z - q.z) < 0.7) through = true; } expect(through, mode).toBe(false); if (mode === 'panic') expect(q.hp < q.max || q.state === 'down').toBe(true); else expect(q.hp).toBe(q.max); }
+});
+it('คนไม่ยืนซ้อนกันและไม่เดินทะลุกัน', () => { const g = mk(); out(g); for (let i = 0; i < 400; i++) g.crowd.update(0.05); const a = g.crowd.addThug(g.s.player.x + 3, g.s.player.z, 0, { role: 'idle', state: 'calm' }), b = g.crowd.addThug(g.s.player.x + 3.05, g.s.player.z, 1, { role: 'idle', state: 'calm' }); let min = 9, over = 0, all = 0; for (let i = 0; i < 300; i++) { g.crowd.update(0.05); if (i < 60) continue; const L = g.crowd.peds.filter(q => q.state !== 'down' && !q.fixed); for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) { const d = Math.hypot(L[x].x - L[y].x, L[x].z - L[y].z); if (d < 3) { all++; if (d < 0.4) over++; } } min = Math.min(min, Math.hypot(a.x - b.x, a.z - b.z)); } expect(min).toBeGreaterThan(0.5); expect(over / Math.max(1, all)).toBeLessThan(0.02); });
+it('สูตรลับใช้ได้ทุกรหัส', () => { const g = mk(); for (const c of CHEATS) { out(g); expect(cheat(g, ' ' + c.code + ' '), c.code).toBeTruthy(); } g.s.god = false; g.s.player.hp = 100; expect(cheat(g, 'มั่ว')).toBeNull(); const m = g.s.player.money; cheat(g, 'รวย'); expect(g.s.player.money).toBe(m + 50000); cheat(g, 'อมตะ'); g.combat.hurtPlayer(500); expect(g.s.player.hp).toBe(100); });
+it('เกสต์เฮาส์: เซ้ง ซ่อม รับแขก ดูแล เช็กเอาต์ และเซฟได้', () => {
+  const g = mk(); g.s.player.money = 200000; const H = g.hotel; expect(g.world.byId.get(INN)!.district).toBe('PHY'); expect(H.buy()).toBe(true); expect(H.buy()).toBe(false); H.upgrade(1); H.upgrade(1); expect(H.h!.rooms[1].lv).toBe(2); expect(g.world.objectsIn(INN).filter(o => o.type.startsWith('bed_')).length).toBe(2);
+  for (const k in KINDS) { H.h!.rooms[0].guest = null; H.checkin(0, k); } const q = H.h!.rooms[0].guest!; q.mood = 50; q.ask = { k: 'food', until: 1e9 }; g.s.player.inv.sandwich = 1; H.give(0, 'sandwich'); expect(q.ask).toBeNull(); expect(q.mood).toBeGreaterThan(60); q.ask = { k: 'talk', until: 1e9 }; H.startChat(0); while (H.chat!.left) H.reply('listen'); expect(q.ask).toBeNull(); q.ask = { k: 'noise', until: 1e9 }; H.hush(0, 'plug'); expect(q.ask).toBeNull();
+  const t = g.save.export(); expect(g.save.import(t)).toBeTruthy(); expect(g.s.hotel!.rooms[0].guest!.name).toBe(q.name); for (let i = 0; i < 24 * 8; i++) g.time.advance(60); expect(g.s.hotel!.stars.length).toBeGreaterThan(0); expect(g.s.hotel!.earned).toBeGreaterThan(0); expect(Object.keys(ASKS).length).toBe(7);
+});

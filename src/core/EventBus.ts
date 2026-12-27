@@ -11,7 +11,7 @@ export interface Events {
   speech: { who: string; text: string }; float: { text: string; tone: 'good' | 'bad' };
   actionStart: void; actionEnd: void; furniture: void; look: void; rel: string; load: void; weather: void;
   ride: { kind: string; dest: string }; race: void; carsChanged: void; collapse: string; phone: void;
-  gate: string; unlock: string; wanted: number; weapon: string; hurt: number; story: void; banner: { title: string; sub: string; tone: 'good' | 'bad' | 'info' };
+  home: string; gate: string; unlock: string; wanted: number; weapon: string; hurt: number; story: void; banner: { title: string; sub: string; tone: 'good' | 'bad' | 'info' };
 }
 type Fn<T> = (v: T) => void;
 export class EventBus {

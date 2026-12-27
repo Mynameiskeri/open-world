@@ -5,6 +5,7 @@ import objsJ from '../data/objects.json'; import itemsJ from '../data/items.json
 import careersJ from '../data/careers.json'; import carsJ from '../data/vehicles.json'; import traitsJ from '../data/traits.json';
 import npcsJ from '../data/npcs.json'; import socialsJ from '../data/socials.json'; import linesJ from '../data/lines.json';
 import eventsJ from '../data/events.json'; import workJ from '../data/workevents.json'; import missionsJ from '../data/missions.json'; import storyJ from '../data/story.json';
+import { splitBath } from './bath';
 
 export interface ItemDef { name: string; price: number; icon: string; eat?: Dict; shops?: string[]; ing?: boolean; fish?: boolean; sell?: number; tool?: boolean; gift?: number; romance?: number; tag?: string; goods?: boolean; vol?: number }
 export interface Recipe { id: string; name: string; skill: number; ing: Dict; hunger: number; fun: number; stress?: number }
@@ -19,9 +20,9 @@ export interface GameEvent { id: string; title: string; text: string; who: strin
 export const STOPS = placesJ.stops as unknown as [string, [number, number]][];
 export const WINS = placesJ.wins as unknown as [string, [number, number]][];
 export const PLACES = placesJ.places as unknown as PlaceDef[];
-export const INTERIORS = interiorsJ as unknown as Dict<Interior>;
 export const ACTS = actsJ as unknown as Dict<ActivityDef>;
 export const OBJS = objsJ as unknown as Dict<ObjectDef>;
+export const INTERIORS: Dict<Interior> = Object.fromEntries(Object.entries(interiorsJ as unknown as Dict<Interior>).map(([k, I]) => [k, splitBath(I, OBJS)]));
 export const ITEMS = itemsJ as unknown as Dict<ItemDef>;
 export const RECIPES = foodJ.recipes as unknown as Recipe[];
 export const MENUS = foodJ.menus as unknown as Dict<[string, number, Dict][]>;

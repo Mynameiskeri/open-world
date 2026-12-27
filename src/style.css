@@ -82,3 +82,8 @@ input:not([type=range]),textarea { width:100%; border:0; background:var(--paper2
 @media (max-height:520px) and (min-width:600px) { .tl { max-width:250px; } .bc { bottom:calc(70px + var(--sab)); } .toasts { bottom:auto; top:8px; } .dock .btn { min-height:40px; } .quests .q:nth-child(n+2) { display:none; } .crt { height:auto; top:8px; right:auto; width:52%; } .conv { max-height:calc(100vh - 16px); overflow:auto; } .opts { grid-template-columns:repeat(3,1fr); max-height:128px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 @media (max-width:640px) { .top { flex-wrap:wrap; max-width:calc(100vw - 260px); min-width:130px; } .stars { order:2; } .drive small { white-space:nowrap; } }
+
+.finds .chip.gohome, .zm button.gohome { background:#2f9a5a; color:#fff7e8; }
+.finds .chip.gohome:hover { background:#268048; }
+.code { display:flex; gap:8px; } .code input { flex:1; min-width:0; height:44px; padding:0 12px; font:inherit; font-size:16px; border:2px solid currentColor; border-radius:12px; background:#fff7e8; color:#12302f; }
+.rv { display:inline-flex; gap:4px; align-items:center; }

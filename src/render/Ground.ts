@@ -1,12 +1,14 @@
 /** พื้นเมือง: แผ่นดิน แม่น้ำ คลอง ทางเท้า ถนนโค้ง เส้นจราจร ราง และสะพาน วาดทับกันตาม renderOrder จึงไม่กะพริบ */
 import * as THREE from 'three';
+import { reliefAt } from '../core/relief';
 import { clamp, seeded } from '../core/util';
 import { CANALS, LANDMARKS, RIVER_W, type P2 } from '../data/bangkok';
 import { catmull, NET, RIVER_PTS, riverD, type Edge } from '../systems/RoadNet';
 import { toWorld, walkW, type WorldManager } from '../systems/WorldManager';
 import type { Mats } from './Materials';
 import { MeshBuilder } from './MeshBuilder';
-export const groundY = (x: number, z: number) => NET.heightAt(x, z);
+/** ความสูงพื้นที่ยืนได้: สะพาน บันได และลานของแลนด์มาร์ก */
+export const groundY = (x: number, z: number) => Math.max(NET.heightAt(x, z), reliefAt(x, z));
 /** สร้างผิวแบนชั้นเดียวจากริบบอนและวงกลม UV เป็นพิกัดโลก */
 export class Flat {
   p: number[] = []; c: number[] = []; i: number[] = []; private C = new THREE.Color();
