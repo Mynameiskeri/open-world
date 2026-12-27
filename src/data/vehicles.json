@@ -1,0 +1,8 @@
+{
+"scooter":{"name":"สกู๊ตเตอร์ ลมจอย","price":14000,"top":17,"accel":7,"grip":2.9,"tank":12,"use":0.5,"kind":"scooter","desc":"คล่อง ประหยัด แต่ไม่เร็ว"},
+"hatch":{"name":"มะปราง 1.2","price":38000,"top":23,"accel":6.5,"grip":2.5,"tank":32,"use":0.9,"kind":"hatch","desc":"รถคันแรกของคนทั้งเมือง"},
+"pickup":{"name":"กระบะ ทุยทอง","price":72000,"top":24,"accel":5.8,"grip":2.0,"tank":60,"use":1.3,"kind":"pickup","desc":"ขนของเก่ง ค่าส่งของ +30%","cargo":true},
+"sedan":{"name":"ราชนที GX","price":165000,"top":29,"accel":8,"grip":2.6,"tank":50,"use":1.1,"kind":"sedan","desc":"นิ่งและนุ่ม ใช้เดตแล้วดูดี"},
+"sport":{"name":"เหยี่ยวแดง RS","price":480000,"top":38,"accel":13,"grip":3.0,"tank":45,"use":1.7,"kind":"sport","desc":"เกิดมาเพื่อสนามแข่ง"},
+"super":{"name":"พญาครุฑ V10","price":1450000,"top":47,"accel":18,"grip":3.3,"tank":55,"use":2.4,"kind":"super","desc":"ทั้งเมืองจะหันมามอง","fame":10}
+}

@@ -1,0 +1,9 @@
+import { ICONS } from './icons.gen';
+export const esc = (s: unknown) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+export const missingIcons = new Set<string>();
+export const ic = (n: string, cls = '') => (ICONS[n] || missingIcons.add(n), '') + `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] ?? ICONS['circle-help']}</svg>`;
+export const el = (cls: string, html = '', tag = 'div') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+/** อัปเดต HTML เฉพาะเมื่อเปลี่ยน เพื่อไม่ให้ปุ่มกระพริบหรือเสียโฟกัส */
+export function put(e: HTMLElement, html: string) { const x = e as HTMLElement & { _h?: string }; if (x._h === html) return false; x._h = html; const sc = [...e.querySelectorAll<HTMLElement>('[data-keep]')].map(s => [s.dataset.keep!, s.scrollTop] as const), f = document.activeElement as HTMLElement | null, key = f && e.contains(f) ? f.dataset.a : null; e.innerHTML = html; for (const [k, t] of sc) { const q = e.querySelector<HTMLElement>(`[data-keep="${k}"]`); if (q) q.scrollTop = t; } if (key) [...e.querySelectorAll<HTMLElement>('[data-a]')].find(b => b.dataset.a === key)?.focus({ preventScroll: true }); return true; }
+export const btn = (a: string, label: string, o: { icon?: string; cls?: string; off?: boolean; title?: string } = {}) => `<button data-a="${esc(a)}" class="btn ${o.cls ?? ''}" ${o.off ? 'disabled' : ''} ${o.title ? `title="${esc(o.title)}"` : ''}>${o.icon ? ic(o.icon) : ''}<span>${label}</span></button>`;
+export const bar = (v: number, cls = '') => `<i class="bar ${cls}"><b style="width:${Math.max(0, Math.min(100, v)).toFixed(0)}%"></b></i>`;

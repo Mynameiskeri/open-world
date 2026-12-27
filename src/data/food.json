@@ -1,0 +1,16 @@
+{
+"recipes":[
+{"id":"r_egg","name":"ไข่เจียว","skill":0,"ing":{"egg":2},"hunger":38,"fun":4},
+{"id":"r_friedrice","name":"ข้าวผัดหมู","skill":1,"ing":{"rice":1,"egg":1,"pork":1},"hunger":60,"fun":8},
+{"id":"r_stirveg","name":"ผัดผักรวม","skill":1,"ing":{"veg":2,"chili":1},"hunger":44,"fun":6,"stress":-4},
+{"id":"r_padthai","name":"ผัดไทยกุ้ง","skill":3,"ing":{"noodles":1,"shrimp":1,"egg":1},"hunger":68,"fun":16},
+{"id":"r_tomyum","name":"ต้มยำกุ้ง","skill":4,"ing":{"shrimp":1,"chili":2,"veg":1},"hunger":64,"fun":20,"stress":-8},
+{"id":"r_fish","name":"ปลาทอดน้ำปลา","skill":2,"ing":{"fish_small":1,"chili":1},"hunger":56,"fun":10},
+{"id":"r_seabass","name":"กะพงนึ่งมะนาว","skill":6,"ing":{"fish_mid":1,"chili":1,"veg":1},"hunger":82,"fun":28,"stress":-12}
+],
+"menus":{
+"noodle":[["ก๋วยเตี๋ยวเรือชามเล็ก",45,{"hunger":38,"fun":4,"bladder":-6}],["เส้นใหญ่น้ำตกพิเศษ",75,{"hunger":62,"fun":8,"bladder":-8}],["ข้าวหมูแดง",65,{"hunger":56,"fun":5}],["ชุดอิ่มสองชาม + ชาเย็น",130,{"hunger":88,"fun":12,"bladder":-14}]],
+"restaurant":[["ข้าวผัดปู",220,{"hunger":70,"fun":14,"comfort":8}],["ปูนิ่มผัดพริกไทยดำ",420,{"hunger":78,"fun":26,"comfort":10,"stress":-8}],["ชุดซีฟู้ดเตาถ่าน",890,{"hunger":100,"fun":40,"comfort":14,"stress":-16}],["สลัดผลไม้",150,{"hunger":34,"stress":-6}]],
+"street":[["หมูปิ้งข้าวเหนียว",40,{"hunger":36,"fun":5}],["ผัดไทยห่อไข่",70,{"hunger":58,"fun":10}],["ส้มตำไก่ย่าง",110,{"hunger":72,"fun":14,"bladder":-6}],["ลูกชิ้นทอด",35,{"hunger":22,"fun":7}]],
+"sweet":[["ข้าวเหนียวมะม่วง",90,{"hunger":38,"fun":18,"stress":-6}],["ไอศกรีมกะทิ",45,{"hunger":16,"fun":14,"stress":-6}],["โรตีกล้วยไข่",55,{"hunger":32,"fun":14}]]
+}}

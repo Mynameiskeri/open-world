@@ -1,0 +1,31 @@
+{
+"traits":{
+"outgoing":{"name":"เข้ากับคนง่าย","desc":"คุยแล้วความสัมพันธ์ขึ้นไว แต่เหงาเร็ว","opp":"shy"},
+"shy":{"name":"ขี้อาย","desc":"เหงาช้า แต่จีบและพูดโน้มน้าวยากขึ้น","opp":"outgoing"},
+"ambitious":{"name":"ทะเยอทะยาน","desc":"ผลงานขึ้นไว แต่เครียดง่าย","opp":"chill"},
+"chill":{"name":"ชิล ๆ","desc":"ความเครียดสะสมช้า เลื่อนขั้นช้ากว่านิด","opp":"ambitious"},
+"romantic":{"name":"โรแมนติก","desc":"จีบสำเร็จบ่อย ความสัมพันธ์รักลึกไว"},
+"funny":{"name":"อารมณ์ขัน","desc":"มุกตลกได้ผลดี"},
+"hothead":{"name":"หัวร้อน","desc":"ทะเลาะง่าย แต่กีฬาแรง ๆ คลายเครียดได้มาก","opp":"kind"},
+"kind":{"name":"ใจดี","desc":"คำชมและคำขอโทษได้ผลดี ชื่อเสียงขึ้นไว","opp":"hothead"},
+"active":{"name":"แอ็กทีฟ","desc":"ฝึกร่างกายไว เหนื่อยช้า","opp":"lazy"},
+"lazy":{"name":"รักสบาย","desc":"พักแล้วฟื้นตัวดี แต่ออกกำลังกายได้ผลน้อย","opp":"active"},
+"genius":{"name":"หัวไว","desc":"ทักษะสายคิดขึ้นเร็ว"},
+"creative":{"name":"หัวศิลป์","desc":"ทักษะสร้างสรรค์ขึ้นเร็ว"},
+"foodie":{"name":"สายกิน","desc":"อาหารให้ความสุขเพิ่ม ทำอาหารเก่งไว"},
+"nightowl":{"name":"นกฮูก","desc":"กลางคืนง่วงช้า กลางวันง่วงง่ายกว่าเดิม"},
+"frugal":{"name":"มัธยัสถ์","desc":"ซื้อของถูกลง 10%"},
+"neat":{"name":"รักสะอาด","desc":"ความสะอาดลดช้า แต่หงุดหงิดเมื่อตัวสกปรก"}},
+"likes":{"coffee":"กาแฟ","music":"ดนตรี","cars":"รถ","beach":"ทะเล","books":"หนังสือ","food":"ของอร่อย","fashion":"แฟชั่น","fitness":"ออกกำลังกาย","nightlife":"เที่ยวกลางคืน","art":"ศิลปะ","nature":"ธรรมชาติ","tech":"เทคโนโลยี","money":"การเงิน","movies":"หนัง","fishing":"ตกปลา","games":"เกม"},
+"skills":{"cooking":["ทำอาหาร","chef-hat"],"fitness":["ร่างกาย","dumbbell"],"charisma":["เสน่ห์","sparkles"],"logic":["ตรรกะ","brain"],"creativity":["สร้างสรรค์","palette"],"mechanics":["ช่าง","wrench"],"driving":["ขับขี่","car"],"business":["ธุรกิจ","trending-up"],"fishing":["ตกปลา","fish"]},
+"needs":{"hunger":["ความอิ่ม","utensils"],"energy":["พลังงาน","zap"],"hygiene":["ความสะอาด","shower-head"],"bladder":["ห้องน้ำ","toilet"],"social":["สังคม","message-circle"],"fun":["ความสนุก","party-popper"],"comfort":["ความสบาย","armchair"],"stress":["ความเครียด","brain"]},
+"goals":{
+"tycoon":{"name":"นักธุรกิจ","desc":"สร้างเงินจากศูนย์จนเป็นเจ้าของกิจการ","skill":"business"},
+"star":{"name":"คนดัง","desc":"ให้ทั้งเมืองรู้จักชื่อคุณ","skill":"creativity"},
+"chef":{"name":"เจ้าของร้านอาหาร","desc":"จากไข่เจียวจานแรกถึงร้านของตัวเอง","skill":"cooking"},
+"racer":{"name":"นักแข่งรถ","desc":"เร็วที่สุดบนถนนริมอ่าว","skill":"driving"},
+"party":{"name":"นักเที่ยวกลางคืน","desc":"รู้จักทุกคน เต้นทุกฟลอร์","skill":"charisma"},
+"family":{"name":"สร้างครอบครัว","desc":"หาใครสักคน แล้วสร้างบ้านด้วยกัน","skill":"charisma"},
+"worker":{"name":"คนทำงานออฟฟิศ","desc":"ไต่บันไดองค์กรทีละขั้น","skill":"logic"},
+"free":{"name":"ใช้ชีวิตไปเรื่อย ๆ","desc":"ไม่รีบ ขอแค่มีความสุข","skill":"fitness"}}
+}
