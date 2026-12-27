@@ -1,8 +1,14 @@
 {
+"bicycle":{"name":"จักรยานแม่บ้าน","price":1900,"top":8.5,"accel":5,"grip":3.2,"tank":0,"use":0,"kind":"bicycle","desc":"ไม่ใช้น้ำมัน ได้ออกกำลัง ปั่นลัดซอยสบาย"},
 "scooter":{"name":"สกู๊ตเตอร์ ลมจอย","price":14000,"top":17,"accel":7,"grip":2.9,"tank":12,"use":0.5,"kind":"scooter","desc":"คล่อง ประหยัด แต่ไม่เร็ว"},
+"moto":{"name":"มอไซค์ ฟ้าผ่า 150","price":32000,"top":27,"accel":11,"grip":3.0,"tank":14,"use":0.6,"kind":"moto","desc":"แทรกรถติดได้ทุกแยก ล้มทีเจ็บหนัก"},
 "hatch":{"name":"มะปราง 1.2","price":38000,"top":23,"accel":6.5,"grip":2.5,"tank":32,"use":0.9,"kind":"hatch","desc":"รถคันแรกของคนทั้งเมือง"},
+"tuktuk":{"name":"ตุ๊กตุ๊ก สามล้อทอง","price":46000,"top":19,"accel":6.5,"grip":2.7,"tank":24,"use":0.7,"kind":"tuktuk","desc":"เสียงดังกว่าเพลง เลี้ยวได้ในซอยแคบสุด"},
 "pickup":{"name":"กระบะ ทุยทอง","price":72000,"top":24,"accel":5.8,"grip":2.0,"tank":60,"use":1.3,"kind":"pickup","desc":"ขนของเก่ง ค่าส่งของ +30%","cargo":true},
-"sedan":{"name":"ราชนที GX","price":165000,"top":29,"accel":8,"grip":2.6,"tank":50,"use":1.1,"kind":"sedan","desc":"นิ่งและนุ่ม ใช้เดตแล้วดูดี"},
+"van":{"name":"รถตู้ วินด่วน","price":98000,"top":24,"accel":5.4,"grip":1.9,"tank":65,"use":1.4,"kind":"van","desc":"จุทั้งแก๊ง ค่าส่งของ +30%","cargo":true},
+"sedan":{"name":"ราชดำเนิน GX","price":165000,"top":29,"accel":8,"grip":2.6,"tank":50,"use":1.1,"kind":"sedan","desc":"นิ่งและนุ่ม ใช้เดตแล้วดูดี"},
 "sport":{"name":"เหยี่ยวแดง RS","price":480000,"top":38,"accel":13,"grip":3.0,"tank":45,"use":1.7,"kind":"sport","desc":"เกิดมาเพื่อสนามแข่ง"},
-"super":{"name":"พญาครุฑ V10","price":1450000,"top":47,"accel":18,"grip":3.3,"tank":55,"use":2.4,"kind":"super","desc":"ทั้งเมืองจะหันมามอง","fame":10}
+"super":{"name":"พญาครุฑ V10","price":1450000,"top":47,"accel":18,"grip":3.3,"tank":55,"use":2.4,"kind":"super","desc":"ทั้งเมืองจะหันมามอง","fame":10},
+"taxi":{"name":"แท็กซี่มิเตอร์","price":0,"top":27,"accel":7.5,"grip":2.5,"tank":50,"use":1.0,"kind":"taxi","desc":"ไฟว่างไม่ได้แปลว่าไป"},
+"police":{"name":"รถสายตรวจ","price":0,"top":34,"accel":11,"grip":2.9,"tank":55,"use":1.3,"kind":"police","desc":"ของหลวง ขับแล้วเดือดร้อนแน่"}
 }

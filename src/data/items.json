@@ -31,5 +31,15 @@
 "g_tea":{"name":"ใบชาอัดแผ่น (ลัง)","price":900,"icon":"leaf","goods":true,"vol":0.35},
 "g_fabric":{"name":"ผ้าทอ (พับ)","price":1600,"icon":"scissors","goods":true,"vol":0.3},
 "g_phone":{"name":"มือถือรีเฟอร์บิช (กล่อง)","price":5200,"icon":"smartphone","goods":true,"vol":0.42},
-"g_durian":{"name":"ทุเรียน (เข่ง)","price":2400,"icon":"trees","goods":true,"vol":0.55}
+"g_durian":{"name":"ทุเรียน (เข่ง)","price":2400,"icon":"trees","goods":true,"vol":0.55},
+"medicine":{"name":"ยาแก้ปวด","price":45,"icon":"pill","eat":{"health":12,"hp":25},"shops":["pharmacy","grocery"]},
+"medkit":{"name":"ชุดปฐมพยาบาล","price":390,"icon":"heart-pulse","eat":{"health":20,"hp":80},"shops":["pharmacy"]},
+"vitamin":{"name":"วิตามินซี","price":120,"icon":"pill","eat":{"energy":10,"health":8},"shops":["pharmacy"]},
+"onigiri":{"name":"ข้าวปั้นไส้ปูอัด","price":35,"icon":"sandwich","eat":{"hunger":24},"shops":["grocery"]},
+"toastie":{"name":"แซนด์วิชอบร้อนชีส","price":39,"icon":"sandwich","eat":{"hunger":30,"fun":6},"shops":["grocery"]},
+"ricebox":{"name":"ข้าวกะเพราแช่แข็ง","price":55,"icon":"soup","eat":{"hunger":46},"shops":["grocery"]},
+"icecream":{"name":"ไอติมแท่ง","price":20,"icon":"ice-cream-cone","eat":{"hunger":8,"fun":10},"shops":["grocery"]},
+"beer":{"name":"เบียร์กระป๋อง","price":48,"icon":"beer","eat":{"fun":10,"stress":-8,"bladder":-14,"drunk":14},"shops":["grocery"]},
+"toolkit":{"name":"ชุดเครื่องมือช่าง","price":850,"icon":"wrench","tool":true,"shops":["tools"]},
+"crowbar":{"name":"ชะแลงงัดตู้เซฟ","price":650,"icon":"wrench","tool":true,"shops":["tools"]}
 }

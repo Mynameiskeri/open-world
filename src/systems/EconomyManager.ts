@@ -101,7 +101,7 @@ export class EconomyManager {
     s.bills.next = day + 3; if (s.bills.overdue >= 2 && !own && p.home !== 'home_room') { this.moveTo('home_room'); this.g.msg('เจ้าของบ้าน', 'ค้างค่าเช่านานเกินไป ขอคืนห้องนะ ย้ายกลับห้องเช่าลุงชัยแล้ว'); }
     if (this.due > 0) { s.bills.overdue++; p.rep = clamp(p.rep - 3); }
     s.bills.rent += own ? 0 : h.rent * 3; s.bills.util += Math.round(90 + h.rent * 0.18 + p.cars.length * 40); s.bills.loan += Math.round(p.loan * 0.03);
-    this.g.msg('ธนาคารอ่าวนที', `บิลรอบใหม่มาแล้ว ยอดรวม ${baht(this.due)} จ่ายได้ในแอปธนาคารหรือตู้เอทีเอ็ม`); this.g.bus.emit('toast', { text: `บิลมาแล้ว ${baht(this.due)}`, icon: 'receipt-text' });
+    this.g.msg('ธนาคารสยามรุ่งเรือง', `บิลรอบใหม่มาแล้ว ยอดรวม ${baht(this.due)} จ่ายได้ในแอปธนาคารหรือตู้เอทีเอ็ม`); this.g.bus.emit('toast', { text: `บิลมาแล้ว ${baht(this.due)}`, icon: 'receipt-text' });
   }
   get due() { const b = this.g.s.bills; return b.rent + b.util + b.loan; }
   payBills() { const b = this.g.s.bills, d = this.due; if (!d) { this.g.bus.emit('toast', { text: 'ไม่มีบิลค้าง', icon: 'receipt-text' }); return; } if (!this.spend(d, 'จ่ายบิล')) return; b.rent = b.util = b.loan = b.overdue = 0; this.p.rep = clamp(this.p.rep + 1); this.g.bus.emit('toast', { text: 'จ่ายบิลครบแล้ว', icon: 'receipt-text', tone: 'good' }); }

@@ -1,6 +1,6 @@
 /** ช่องทางเดียวที่ systems ใช้บอก ui/render ว่าเกิดอะไรขึ้น */
 export interface Choice { label: string; icon?: string; hint?: string; disabled?: boolean; fn: () => void }
-export interface Dialog { title: string; text: string; choices: Choice[]; npc?: string; icon?: string }
+export interface Dialog { title: string; text: string; choices: Choice[]; npc?: string; icon?: string; speaker?: string }
 export interface Events {
   toast: { text: string; icon?: string; tone?: 'good' | 'bad' | 'info' };
   dialog: Dialog;
@@ -11,6 +11,7 @@ export interface Events {
   speech: { who: string; text: string }; float: { text: string; tone: 'good' | 'bad' };
   actionStart: void; actionEnd: void; furniture: void; look: void; rel: string; load: void; weather: void;
   ride: { kind: string; dest: string }; race: void; carsChanged: void; collapse: string; phone: void;
+  gate: string; unlock: string; wanted: number; weapon: string; hurt: number; story: void; banner: { title: string; sub: string; tone: 'good' | 'bad' | 'info' };
 }
 type Fn<T> = (v: T) => void;
 export class EventBus {

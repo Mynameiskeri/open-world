@@ -3,7 +3,7 @@ import { BUSINESSES, CAREERS, CARS, EVENTS, ITEMS, MISSIONS, SKILLS, type GameEv
 import type { Game } from '../core/Game';
 import type { Mission, Npc } from '../core/types';
 import { chance, clamp, dist, fmt, hhmm, irand, pick, rand, short, shuffle } from '../core/util';
-const HANG = ['cafe', 'noodle', 'restaurant', 'park', 'beach', 'mall', 'nightmarket', 'cinema', 'bar', 'beachbar', 'arcade', 'club'];
+const HANG_T = ['cafe', 'noodle', 'restaurant', 'park', 'beach', 'mall', 'nightmarket', 'cinema', 'bar', 'beachbar', 'arcade', 'club'];
 
 export class MissionManager {
   constructor(private g: Game) {
@@ -16,23 +16,24 @@ export class MissionManager {
     switch (a) {
       case 'met': return R.filter(([, r]) => r.met && !r.family).length; case 'friends': return R.filter(([, r]) => r.f >= 35 && !r.family).length; case 'closefriends': return R.filter(([, r]) => r.f >= 70 && !r.family).length;
       case 'dating': return R.some(([, r]) => r.dating) ? 1 : 0; case 'married': return R.some(([, r]) => r.married) ? 1 : 0; case 'kids': return this.g.npcs.kids().length; case 'hasjob': case 'job': return p.job ? 1 : 0; case 'joblevel': return p.job ? p.job.level + 1 : 0;
-      case 'visited': return s.visited.length; case 'cars': return p.cars.length; case 'cars4': return p.cars.filter(c => CARS[c.model].kind !== 'scooter').length; case 'movedout': return p.home !== 'home_room' || p.owned.length ? 1 : 0; case 'money': return p.money; case 'networth': return this.g.eco.networth;
+      case 'visited': return s.visited.length; case 'cars': return p.cars.length; case 'cars4': return p.cars.filter(c => !['scooter', 'moto', 'bicycle'].includes(c.model)).length; case 'movedout': return p.home !== 'home_room' || p.owned.length ? 1 : 0; case 'money': return p.money; case 'networth': return this.g.eco.networth;
       case 'fame': return p.fame; case 'happiness': return p.happiness; case 'skill': return p.skills[b] ?? 0; case 'biz': return Object.keys(p.biz).filter(x => !b || BUSINESSES[x].food).length; case 'shifts': return (s.stats.shifts ?? 0) + (s.stats.gigs ?? 0); default: return s.stats[k] ?? 0;
     }
   }
   progress(m: Mission) { return clamp((this.metric(m.m) - m.base) / m.n, 0, 1); }
   private add(m: Mission) { this.g.s.missions.push(m); }
-  begin() { this.nextStory(); this.nextGoal(); this.newWish(); this.newWish(); this.rollGigs(); }
-  private nextStory() { const s = this.g.s, d = MISSIONS.story[s.storyIdx]; if (d) this.add({ id: d.id, kind: 'story', title: d.title, desc: d.desc, m: d.m, n: d.n, base: 0, money: d.money, happy: 4 }); }
+  begin() { this.nextGoal(); this.newWish(); this.newWish(); this.rollGigs(); }
   private nextGoal() { const s = this.g.s, d = MISSIONS.goals[s.player.goal][s.goalIdx]; if (d) this.add({ id: 'goal' + s.goalIdx, kind: 'goal', title: 'เป้าหมายชีวิต', desc: d[0], m: d[1], n: d[2], base: 0, money: [3000, 15000, 80000][s.goalIdx], happy: 20 }); }
   newWish() { const s = this.g.s, have = s.missions.filter(m => m.kind === 'wish').map(m => m.desc), o = MISSIONS.wishes.filter((w: any[]) => !have.includes(w[0])), w = pick(o) as any[]; this.add({ id: 'w' + s.counters.id++, kind: 'wish', title: 'อยากลอง', desc: w[0], m: w[1], n: w[2], base: this.metric(w[1]), money: w[3], happy: w[4], due: s.time + 2880 }); }
   dropWish(id: string) { const s = this.g.s, i = s.missions.findIndex(m => m.id === id && m.kind === 'wish'); if (i >= 0) { s.missions.splice(i, 1); this.newWish(); } }
   check() {
     const s = this.g.s; for (const m of [...s.missions]) {
-      if (m.kind === 'favor') { if (m.item && (s.player.inv[m.item] ?? 0) >= m.n) continue; continue; } if (this.progress(m) < 1) continue; s.missions.splice(s.missions.indexOf(m), 1); this.reward(m); if (m.kind === 'story') { s.storyIdx++; this.nextStory(); } else if (m.kind === 'goal') { s.goalIdx++; if (s.goalIdx >= 3) this.g.bus.emit('dialog', { title: 'เป้าหมายชีวิตสำเร็จ', text: 'คุณทำสิ่งที่ตั้งใจไว้ตั้งแต่วันแรกได้แล้ว เมืองนี้ยังเปิดให้ใช้ชีวิตต่อได้เรื่อย ๆ', icon: 'trophy', choices: [{ label: 'ใช้ชีวิตต่อ', fn: () => {} }] }); this.nextGoal(); } else this.newWish(); this.check(); return;
+      if (m.kind === 'favor') { if (m.item && (s.player.inv[m.item] ?? 0) >= m.n) continue; continue; } if (this.progress(m) < 1) continue; s.missions.splice(s.missions.indexOf(m), 1); this.reward(m); if (m.kind === 'goal') { s.goalIdx++; if (s.goalIdx >= 3) this.g.bus.emit('dialog', { title: 'เป้าหมายชีวิตสำเร็จ', text: 'คุณทำสิ่งที่ตั้งใจไว้ตั้งแต่วันแรกได้แล้ว เมืองนี้ยังเปิดให้ใช้ชีวิตต่อได้เรื่อย ๆ', icon: 'trophy', choices: [{ label: 'ใช้ชีวิตต่อ', fn: () => {} }] }); this.nextGoal(); } else this.newWish(); this.check(); return;
     }
   }
-  private reward(m: Mission) { this.g.s.doneMissions.push(m.desc); if (m.money) this.g.eco.earn(m.money, 'สำเร็จ: ' + (m.kind === 'story' ? m.title : m.desc)); this.g.needs.add({ happy: m.happy, stress: -5 }); this.g.bus.emit('toast', { text: `สำเร็จ: ${m.kind === 'story' ? m.title : m.desc} +฿${m.money.toLocaleString()}`, icon: 'badge-check', tone: 'good' }); this.g.bus.emit('sfx', 'win'); }
+  private reward(m: Mission) { this.g.s.doneMissions.push(m.desc); if (m.money) this.g.eco.earn(m.money, 'สำเร็จ: ' + m.desc); this.g.needs.add({ happy: m.happy, stress: -5 }); this.g.bus.emit('toast', { text: `สำเร็จ: ${m.desc} +฿${m.money.toLocaleString()}`, icon: 'badge-check', tone: 'good' }); this.g.bus.emit('sfx', 'win'); }
+  /** ที่นัดเจอ: สาขาใกล้ที่สุดของแต่ละชนิดในย่านที่ปลดล็อก */
+  hangs(): string[] { const [x, z] = this.g.traffic.pos(); return HANG_T.map(t => this.g.world.near(t, x, z)?.id).filter((v): v is string => !!v); }
   // ── คำขอจาก NPC ──
   offerFavor(n: Npc): string | null {
     const s = this.g.s, cur = s.missions.find(m => m.kind === 'favor' && m.npc === n.id);
@@ -42,7 +43,7 @@ export class MissionManager {
     this.add({ id: 'f' + s.counters.id++, kind: 'favor', title: `คำขอจาก${short(n.name)}`, desc: `หา${c.name} ${q} ชิ้นมาให้ แล้วคุยกับ${short(n.name)}อีกครั้ง`, m: '', n: q, base: 0, money, happy: 6, npc: n.id, item, due: s.time + 4320 }); return `จริง ๆ อยากได้${c.name}สัก ${q} ชิ้น ถ้าหามาได้จะให้ ฿${money}`;
   }
   // ── งานส่งของ ──
-  rollGigs() { const g = this.g, open = g.world.places.filter(p => !p.home && !p.npcHome && !p.outdoor && g.world.isOpen(p) && g.world.isOpen(p, g.s.time + 90)), cargo = g.s.player.cars.some(c => CARS[c.model].cargo); g.s.gigOffers = []; if (open.length < 2) return; for (let i = 0; i < 4; i++) { const [a, b] = shuffle(open), d = dist(a.door[0], a.door[1], b.door[0], b.door[1]); g.s.gigOffers.push({ id: g.s.counters.id++, from: a.id, to: b.id, pay: Math.round((90 + d * 0.75) * rand(0.9, 1.25) * (cargo ? 1.3 : 1) / 10) * 10, due: Math.round(45 + d * 0.55), picked: false, what: pick(['กล่องพัสดุ', 'ข้าวกล่อง', 'เอกสารด่วน', 'ดอกไม้', 'อะไหล่', 'เค้กวันเกิด']) }); } }
+  rollGigs() { const g = this.g, [X, Z] = g.traffic.pos(), open = g.world.places.filter(p => !p.home && !p.npcHome && !p.outdoor && !p.gen && !p.secret && !['toilet', 'police', 'temple'].includes(p.type) && g.world.unlocked(p.district) && dist(p.door[0], p.door[1], X, Z) < 650 && g.world.isOpen(p) && g.world.isOpen(p, g.s.time + 90)), cargo = g.s.player.cars.some(c => CARS[c.model].cargo); g.s.gigOffers = []; if (open.length < 2) return; for (let i = 0; i < 4; i++) { const [a, b] = shuffle(open), d = dist(a.door[0], a.door[1], b.door[0], b.door[1]); g.s.gigOffers.push({ id: g.s.counters.id++, from: a.id, to: b.id, pay: Math.round((90 + d * 0.75) * rand(0.9, 1.25) * (cargo ? 1.3 : 1) / 10) * 10, due: Math.round(45 + d * 0.55), picked: false, what: pick(['กล่องพัสดุ', 'ข้าวกล่อง', 'เอกสารด่วน', 'ดอกไม้', 'อะไหล่', 'เค้กวันเกิด']) }); } }
   takeGig(id: number) { const s = this.g.s; if (s.gig) return; const i = s.gigOffers.findIndex(g => g.id === id); s.gig = s.gigOffers.splice(i, 1)[0]; s.gig.due += s.time + 40; this.g.waypoint(s.gig.from); this.g.bus.emit('toast', { text: `ไปรับ${s.gig.what}ที่ ${this.g.world.byId.get(s.gig.from)!.name}`, icon: 'package' }); }
   dropGig() { this.g.s.gig = null; this.g.s.player.rep = clamp(this.g.s.player.rep - 2); this.g.waypoint(null); }
   private gigTick() {
@@ -62,10 +63,10 @@ export class MissionManager {
     const s = this.g.s; for (const m of [...s.missions]) if (m.due && s.time > m.due) { s.missions.splice(s.missions.indexOf(m), 1); if (m.kind === 'wish') this.newWish(); else if (m.npc) { this.g.rels.change(m.npc, -6, 0, 'รับปากแล้วไม่ทำ'); this.g.bus.emit('toast', { text: m.title + ' หมดเวลาแล้ว', icon: 'clock', tone: 'bad' }); } }
     for (const a of s.appts) { if (a.state !== 'wait') continue; const n = this.g.npcs.get(a.npc); if (!n) { a.state = 'missed'; continue; } if (s.time > a.time - 25 && s.time < a.time + 60 && n.place === a.place && this.g.npcs.playerAt(a.place) && !this.g.actions.busy) { a.state = 'done'; this.meetup(a.kind, n, a.place, s.time - a.time); } else if (s.time > a.time + 60) { a.state = 'missed'; this.g.rels.change(a.npc, a.kind === 'date' ? -20 : -12, a.kind === 'date' ? -18 : 0, 'ผิดนัด'); this.g.msg(n.name, a.kind === 'date' ? 'รอตั้งชั่วโมงนะ... ขอบคุณที่ทำให้รู้' : 'ไม่มาก็น่าจะบอกกันหน่อย'); n.act.until = s.time; } }
     s.appts = s.appts.filter(a => a.state === 'wait' || s.time - a.time < 2880);
-    if (s.time - s.counters.lastEvent > 170 && !this.g.actions.busy && !this.g.vehicles.driving && !this.g.traffic.ride && chance(0.09)) this.fireRandom();
+    if (s.time - s.counters.lastEvent > 170 && !this.g.actions.busy && !this.g.vehicles.driving && !this.g.traffic.ride && !this.g.s.wanted && !['fight', 'chase', 'steal', 'lose', 'deliver'].includes(this.g.story.step?.k ?? '') && !this.g.story.timeLeft && chance(0.07)) this.fireRandom();
   }
   private meetup(kind: string, n: Npc, place: string, late: number) {
-    const g = this.g, nm = short(n.name), date = kind === 'date', done = (f: number, r: number, need: Record<string, number>, mem: string, cost: number, min: number, line: string) => () => { if (cost && !g.eco.spend(cost, date ? 'ค่าเดต' : 'เที่ยวกับเพื่อน')) { f = 3; r = 0; line = `${nm} ออกให้เอง แต่คุณรู้สึกเกรงใจ`; } g.actions.run({ id: 'hang', label: `${date ? 'เดต' : 'เที่ยว'}กับ${nm}`, icon: date ? 'heart' : 'users', anim: place === 'club' ? 'dance' : 'talk', mins: min, ff: 6, need, onDone: full => { if (!full) f *= 0.4; n.needs.fun = clamp(n.needs.fun + 30); n.needs.social = clamp(n.needs.social + 40); g.rels.change(n.id, f, date ? r : 0, mem); g.stat(date ? 'dates' : 'hangs'); g.bus.emit('toast', { text: line, icon: date ? 'heart' : 'users', tone: f > 0 ? 'good' : 'bad' }); } }); };
+    const g = this.g, nm = short(n.name), date = kind === 'date', done = (f: number, r: number, need: Record<string, number>, mem: string, cost: number, min: number, line: string) => () => { if (cost && !g.eco.spend(cost, date ? 'ค่าเดต' : 'เที่ยวกับเพื่อน')) { f = 3; r = 0; line = `${nm} ออกให้เอง แต่คุณรู้สึกเกรงใจ`; } g.actions.run({ id: 'hang', label: `${date ? 'เดต' : 'เที่ยว'}กับ${nm}`, icon: date ? 'heart' : 'users', anim: place.startsWith('club') ? 'dance' : 'talk', mins: min, ff: 6, need, onDone: full => { if (!full) f *= 0.4; n.needs.fun = clamp(n.needs.fun + 30); n.needs.social = clamp(n.needs.social + 40); g.rels.change(n.id, f, date ? r : 0, mem); g.stat(date ? 'dates' : 'hangs'); g.bus.emit('toast', { text: line, icon: date ? 'heart' : 'users', tone: f > 0 ? 'good' : 'bad' }); } }); };
     const l = LIKED(n, place), k = l ? 1.4 : 1, lt = late > 25; g.bus.emit('dialog', { title: date ? `เดตกับ${nm}` : `เจอกับ${nm}`, npc: n.id, text: (lt ? `${nm} มองนาฬิกา “มาช้านะ” ` : `${nm} โบกมือให้จากไกล ๆ `) + (l ? 'ดูท่าที่นี่จะเป็นที่โปรดของเขาด้วย' : 'จะใช้เวลาด้วยกันแบบไหนดี'), choices: [
       { label: date ? 'เลี้ยงมื้อพิเศษ (฿600)' : 'เลี้ยงของอร่อย (฿250)', fn: done(18 * k - (lt ? 6 : 0), 20 * k, { hunger: 50, fun: 25, social: 45, stress: -18 }, date ? 'เดตมื้อพิเศษ' : 'ไปกินข้าวด้วยกัน', date ? 600 : 250, 90, `${nm} ยิ้มไม่หุบทั้งมื้อ`) },
       { label: 'เดินคุยกันยาว ๆ', fn: done(14 * k - (lt ? 6 : 0), 15 * k, { fun: 18, social: 50, stress: -20, energy: -6 }, 'เดินคุยกันยาว', 0, 80, 'คุยกันจนลืมดูเวลา') },
@@ -87,17 +88,16 @@ export class MissionManager {
     const opts = EVENTS.filter(e => force ? e.id === force : this.fits(e)).map(e => ({ e, c: this.cast(e.who) })).filter(o => o.c); let r = rand(opts.reduce((a, o) => a + o.e.w, 0)); for (const o of opts) if ((r -= o.e.w) <= 0) { this.g.s.counters.lastEvent = this.g.s.time; this.seen[o.e.id] = this.g.s.time; this.show(o.e, o.c!); return true; } return false;
   }
   private show(e: GameEvent, c: Npc[]) {
-    const g = this.g, off = e.need === 'offer' ? this.offer() : null, romance = e.who === 'romance', place = c[0] ? pick(HANG.filter(id => this.slots(id).length && (LIKED(c[0], id) || chance(0.4)))) ?? 'park' : 'park', when = this.slots(place)[0] ?? g.s.time + 120;
+    const g = this.g, off = e.need === 'offer' ? this.offer() : null, romance = e.who === 'romance', place = c[0] ? pick(this.hangs().filter(id => this.slots(id).length && (LIKED(c[0], id) || chance(0.4)))) ?? 'park' : 'park', when = this.slots(place)[0] ?? g.s.time + 120;
     const v = { npc: c[0] ? short(c[0].name) : '', npc2: c[1] ? short(c[1].name) : '', place: `${g.world.byId.get(place)!.name} (${hhmm(when)})`, career: off ? CAREERS[off[0]].name : '', jobtitle: off ? CAREERS[off[0]].levels[off[1]].title : '' };
     g.bus.emit('sfx', e.phone ? 'ring' : 'pop'); if (e.phone) g.msg(c[0]?.name ?? 'ฝ่ายบุคคล', fmt(e.text, v).replace(/[“”]/g, ''));
     g.bus.emit('dialog', { title: fmt(e.title, v), text: fmt(e.text, v), npc: c[0]?.id, icon: e.phone ? 'phone-incoming' : 'sparkles', choices: e.choices.map(ch => ({ label: fmt(ch.label, v), hint: ch.skill ? 'ใช้' + SKILLS[ch.skill][0] : undefined, fn: () => g.resolve(ch, { npc: c[0]?.id, npc2: c[1]?.id, place, when, kind: romance ? 'date' : 'hang', offer: off, v }) })) });
   }
   // ── รายชั่วโมง / รายวัน ──
-  private hourly(h: number) { const s = this.g.s; if (h % 3 === 0) this.rollGigs(); const f = s.festival; if (f && f.day === this.g.time.day && h === 16) { this.g.msg('เทศบาลอ่าวนที', `งานเทศกาลริมอ่าวเริ่มแล้วที่${this.g.world.byId.get(f.place)!.name} ถึงห้าทุ่ม`); this.g.bus.emit('toast', { text: `งานเทศกาลเริ่มแล้วที่${this.g.world.byId.get(f.place)!.name}`, icon: 'party-popper', tone: 'good' }); }
+  private hourly(h: number) { const s = this.g.s; if (h % 3 === 0) this.rollGigs(); const f = s.festival; if (f && f.day === this.g.time.day && h === 16) { this.g.msg('กรุงเทพมหานคร', `งานวัดกลางกรุงเริ่มแล้วที่${this.g.world.byId.get(f.place)!.name} ถึงห้าทุ่ม`); this.g.bus.emit('toast', { text: `งานเทศกาลเริ่มแล้วที่${this.g.world.byId.get(f.place)!.name}`, icon: 'party-popper', tone: 'good' }); }
     if (f && f.day === this.g.time.day && h >= 16 && h < 23 && this.g.npcs.playerAt(f.place)) { this.g.needs.add({ fun: 14, social: 10, stress: -8 }); this.g.stat('festival'); }
     for (const a of s.appts) if (a.state === 'wait' && a.time - s.time <= 60 && a.time - s.time > 0) this.g.bus.emit('toast', { text: `ใกล้ถึงนัดกับ${short(this.g.npcs.name(a.npc))} ที่${this.g.world.byId.get(a.place)!.name}`, icon: 'alarm-clock' }); }
-  private newDay(d: number) { if ((d + 1) % 7 === 6 || d % 4 === 3) this.g.s.festival = { day: d, place: d % 2 ? 'beach' : 'park' }; }
+  private newDay(d: number) { if ((d + 1) % 7 === 6 || d % 4 === 3) this.g.s.festival = { day: d, place: this.g.world.unlocked('SLM') && d % 2 ? 'park_lum' : 'park' }; }
 }
 const PL: Record<string, string[]> = { cafe: ['coffee', 'books'], noodle: ['food'], restaurant: ['food', 'money'], park: ['nature', 'fitness'], beach: ['beach', 'fishing'], mall: ['fashion', 'tech'], nightmarket: ['food', 'fashion'], cinema: ['movies', 'art'], bar: ['nightlife', 'music'], beachbar: ['beach', 'music'], arcade: ['games', 'tech'], club: ['nightlife', 'music'] };
-const LIKED = (n: Npc, place: string) => (PL[place] ?? []).some(t => n.likes.includes(t));
-export { HANG };
+const LIKED = (n: Npc, place: string) => (PL[place.replace(/_.*|\d+$/, '')] ?? []).some(t => n.likes.includes(t));

@@ -8,14 +8,14 @@ const WARN: Record<string, string> = { hunger: 'ท้องร้องแล�
 export interface Moodlet { text: string; tone: 'good' | 'bad'; icon: string }
 
 export class NeedsManager {
-  private warned = new Set<string>();
+  private warned = new Set<string>(); private hinted = false;
   constructor(private g: Game) { g.bus.on('load', () => this.warned.clear()); }
   /** 0–100 โดยความเครียดถูกกลับด้าน */
   level(n: NeedId) { const v = this.g.s.player.needs[n]; return n === 'stress' ? 100 - v : v; }
   add(d: Record<string, number>, k = 1) {
     const p = this.g.s.player;
     for (const n in d) {
-      if (n === 'health') p.health = clamp(p.health + d[n] * k); else if (n === 'happy') p.happiness = clamp(p.happiness + d[n] * k);
+      if (n === 'hp') p.hp = clamp(p.hp + d[n] * k); else if (n === 'drunk') p.drunk = clamp(p.drunk + d[n] * k); else if (n === 'health') p.health = clamp(p.health + d[n] * k); else if (n === 'happy') p.happiness = clamp(p.happiness + d[n] * k);
       else if (n in p.needs) { let v = d[n] * k; if (n === 'stress' && v > 0) v *= this.g.has('chill') ? 0.7 : this.g.has('ambitious') ? 1.25 : 1; p.needs[n as NeedId] = clamp(p.needs[n as NeedId] + v); }
     }
   }
@@ -50,15 +50,11 @@ export class NeedsManager {
     let dh = p.needs.hunger > 45 && p.needs.energy > 35 ? 1.4 : 0.2; if (p.needs.hunger < 4) dh -= 4; if (p.needs.energy < 4) dh -= 2.5; if (p.needs.stress > 88) dh -= 0.8; p.health = clamp(p.health + dh * h);
     if (p.needs.bladder <= 0) { p.needs.bladder = 70; p.needs.hygiene = Math.min(p.needs.hygiene, 12); this.add({ stress: 18, happy: -12 }); this.g.bus.emit('toast', { text: 'กลั้นไม่ไหวแล้ว... น่าอายที่สุด', icon: 'droplets', tone: 'bad' });
       for (const n of this.g.npcs.near()) this.g.rels.change(n.id, -4, 0); }
-    if (p.needs.energy <= 0 && !asleep) this.collapse('หมดแรงจนหลับกลางอากาศ');
+    if (p.needs.bladder < 26 && p.needs.bladder > 0 && !this.hinted) { this.hinted = true; this.g.bus.emit('toast', { text: 'ปวดห้องน้ำแล้ว แตะปุ่ม “ห้องน้ำ” เพื่อปักหมุดที่ใกล้สุด', icon: 'toilet', tone: 'bad' }); } if (p.needs.bladder > 60) this.hinted = false;
+    if (this.g.combat.busyDown) return; if (p.needs.energy <= 0 && !asleep) this.collapse('หมดแรงจนหลับกลางอากาศ');
     if (p.health <= 1) this.collapse('ร่างกายไม่ไหวแล้ว');
   }
   /** คุณภาพชีวิตทางสังคมจากความสัมพันธ์ */
   private social() { let v = 40; for (const r of Object.values(this.g.s.rels)) { if (r.f > 40) v += 5; if (r.dating) v += 14; if (r.f < -40) v -= 5; } return clamp(v); }
-  private collapse(why: string) {
-    const g = this.g, p = g.s.player; g.actions.clear(); g.vehicles.forceExit(); const fee = Math.min(Math.max(p.money, 0), 900);
-    g.time.advance(360); p.needs.energy = 62; p.needs.hunger = Math.max(p.needs.hunger, 45); p.needs.bladder = 60; p.health = Math.max(p.health, 45); p.needs.stress = clamp(p.needs.stress + 10);
-    if (fee) g.eco.spend(fee, 'ค่ารักษาฉุกเฉิน', true); g.enterPlace('hospital', true); g.bus.emit('collapse', why);
-    g.bus.emit('dialog', { title: 'ตื่นที่โรงพยาบาล', text: `${why} มีคนพาคุณมาส่งโรงพยาบาล หลับไปหกชั่วโมง เสียค่ารักษา ฿${fee}`, icon: 'hospital', choices: [{ label: 'ค่อย ๆ ลุกขึ้น', fn: () => {} }] });
-  }
+  private collapse(why: string) { this.g.actions.clear(); this.g.vehicles.forceExit(); this.g.combat.hospital(why, 900); }
 }

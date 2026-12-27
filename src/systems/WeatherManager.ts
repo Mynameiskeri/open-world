@@ -11,7 +11,7 @@ export class WeatherManager {
   private tick() {
     const w = this.g.s.weather;
     if (this.g.s.time > w.until) { const was = this.wet; w.kind = w.next; w.next = WeatherManager.roll(w.kind); w.until = this.g.s.time + rand(140, 420) * (w.kind === 'storm' ? 0.5 : 1); this.g.bus.emit('weather', undefined);
-      if (this.wet && !was) this.g.bus.emit('toast', { text: 'ฝนเริ่มตกแล้ว ถนนลื่น หาดและสวนเงียบลง', icon: 'cloud-rain' }); }
+      if (this.wet && !was) this.g.bus.emit('toast', { text: 'ฝนเริ่มตกแล้ว ถนนลื่น คนเดินถนนบางตา', icon: 'cloud-rain' }); }
     const h = this.g.time.hour, base = 29 + Math.sin((h - 9) / 24 * Math.PI * 2) * 4; w.temp = Math.round(base - (this.wet ? 4 : 0));
   }
 }

@@ -9,10 +9,10 @@ export interface Look {
   height: number; build: number; faceW: number; eye: number; nose: number;
 }
 export interface Furn { id: string; x: number; z: number; r: number }
-export interface OwnedCar { uid: string; model: string; color: string; x: number; z: number; yaw: number; fuel: number; tune: number; dmg: number }
+export interface OwnedCar { hot?: boolean; mission?: boolean; uid: string; model: string; color: string; x: number; z: number; yaw: number; fuel: number; tune: number; dmg: number }
 export interface Player {
   name: string; gender: 'm' | 'f' | 'x'; age: number; look: Look; traits: string[]; goal: string;
-  needs: Record<NeedId, number>; happiness: number; health: number; drunk: number;
+  needs: Record<NeedId, number>; happiness: number; health: number; hp: number; armor: number; drunk: number;
   skills: Dict; inv: Dict; money: number;
   place: string | null; x: number; z: number; yaw: number;
   job: { id: string; level: number; perf: number; missed: number; since: number; lastDay: number } | null;
@@ -43,7 +43,7 @@ export interface Msg { t: number; from: string; text: string; read: boolean }
 export interface GameState {
   v: number; seed: number; time: number; player: Player; npcs: Npc[]; rels: Dict<Rel>; npcRels: Dict<{ f: number; r: number; dating?: boolean; tag?: string }>;
   weather: { kind: WeatherKind; until: number; temp: number; next: WeatherKind };
-  stats: Dict; visited: string[]; appts: Appt[]; missions: Mission[]; doneMissions: string[]; storyIdx: number; goalIdx: number;
+  stats: Dict; visited: string[]; appts: Appt[]; missions: Mission[]; doneMissions: string[]; storyIdx: number; goalIdx: number; story: { step: number; on: boolean; t: number; base: number }; zones: string[]; wanted: number; heat: number; weapons: Dict; weapon: string; taken: string[]; busted: number; wasted: number;
   gig: Gig | null; gigOffers: Gig[]; msgs: Msg[]; news: { t: number; text: string }[]; ledger: { t: number; text: string; amt: number }[];
   market: { stocks: Dict<number[]>; goods: Dict<{ buy: number; sell: number }> };
   bills: { rent: number; util: number; loan: number; overdue: number; next: number };
@@ -59,11 +59,16 @@ export interface ActivityDef {
 }
 export interface ObjectDef { name: string; model: string; tier?: number; size: [number, number]; use: string; dist?: number; seat?: boolean; solid?: boolean; staff?: boolean; acts: string[]; homeActs?: string[]; price?: number; cat?: string }
 /** วัตถุที่วางอยู่จริงในโลก (ในอาคารหรือกลางแจ้ง) */
-export interface WorldObj { uid: string; type: string; def: ObjectDef; x: number; z: number; r: number; outdoor: boolean }
+export interface WorldObj { uid: string; type: string; def: ObjectDef; x: number; z: number; r: number; outdoor: boolean; ref?: string }
+export interface Interior { w: number; d: number; wall: string; floor: string; light?: string; objects: [string, number, number, number][] }
 export interface PlaceDef {
-  id: string; name: string; type: string; tpl?: string; block?: [number, number]; side?: 'N' | 'S'; lot?: number; span?: number;
-  at?: [number, number]; size?: [number, number]; open?: number; close?: number; outdoor?: boolean; area?: number[]; entry?: [number, number];
-  home?: { rent: number; price: number; desc: string };
+  id: string; name: string; type: string; tpl?: string; near?: [number, number]; w?: number; d?: number; h?: number; yard?: boolean; secret?: boolean;
+  open?: number; close?: number; outdoor?: boolean; area?: number[]; entry?: [number, number]; home?: { rent: number; price: number; desc: string };
 }
-export interface Place extends PlaceDef { door: [number, number]; box: Box | null; face: 1 | -1; district: string; npcHome?: boolean }
-export interface Box { x0: number; z0: number; x1: number; z1: number; h: number }
+/** yaw = ทิศที่หน้าอาคารหันไป */
+export interface Place extends PlaceDef { door: [number, number]; box: Box | null; yaw: number; district: string; npcHome?: boolean; gen?: { kind: string; seed: number; st: string }; seed?: number; landmark?: string }
+/** กล่องหมุนได้: กว้างตามแกนข้าง ลึกตามแกนหน้า */
+export interface Box { cx: number; cz: number; w: number; d: number; rot: number; h: number }
+export type StepKind = 'talk' | 'go' | 'enter' | 'steal' | 'deliver' | 'fight' | 'chase' | 'lose' | 'act' | 'stat' | 'money' | 'wanted' | 'buyhome' | 'furnish' | 'smash';
+export interface StoryStep { k: StepKind; text: string; at?: string; pos?: [number, number]; n?: number; who?: string; act?: string; stat?: string; time?: number; model?: string; say?: [string, string][]; weapon?: string; hp?: number; r?: number }
+export interface StoryDef { id: string; ch: string; title: string; giver: string; at: string; intro: [string, string][]; steps: StoryStep[]; done: [string, string][]; money: number; rep?: number; fame?: number; unlock?: string; item?: string; weapon?: string; need?: { hour?: [number, number] } }
