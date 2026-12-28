@@ -176,9 +176,11 @@ export class View {
     if (!this.inside && !this.free && D < 42) {
       if (this.t - this.boxT > 0.4) { this.boxT = this.t; this.boxes = this.city.boxesNear(this.tgt.x, this.tgt.z, Math.min(40, this.dist + 6)); }
       const room = (yw: number, pt: number) => { let lim = D; for (const b of this.boxes) { if (inBox(b, this.tgt.x, this.tgt.z, 0.3)) continue; this.ray.ray.origin.copy(this.tgt); this.ray.ray.direction.set(Math.sin(yw) * Math.cos(pt), Math.sin(pt), Math.cos(yw) * Math.cos(pt)); const t = this.hitRot(b, 0.35); if (t < lim) lim = Math.max(1.7, t - 0.1); } return lim; };
+      // ระยะต่ำสุด: ใกล้กว่านี้เห็นแค่หลังตัวละคร ปล่อยให้เชดเดอร์ตัดของที่บังออกแทน
+      const FLOOR = Math.min(D, 4.6);
       // ถ้ากำแพงบัง เงยกล้องก่อน ถ้ายังไม่พ้นค่อยหมุนหามุมโล่งที่ใกล้ที่สุด
-      const need = Math.min(D * 0.62, 8); let up = 0, lim = room(this.yaw, pitch); if (lim < need) { for (const u of [0.18, 0.36, 0.54]) if (pitch + u < 1.35 && room(this.yaw, pitch + u) >= need) { up = u; break; } if (!up) { for (const a of [0.3, -0.3, 0.6, -0.6, 0.95, -0.95, 1.35, -1.35, 1.8, -1.8, 2.4, -2.4]) if (room(this.yaw + a, pitch) >= need) { if (this.orbitT <= 0) this.yaw += Math.sign(a) * Math.min(Math.abs(a), dt * 2.6); break; } } }
-      this.camUp += (up - this.camUp) * Math.min(1, dt * 5); pitch += this.camUp; D = Math.min(D, room(this.yaw, pitch)); }
+      const need = Math.min(D * 0.62, 8); let up = 0, lim = room(this.yaw, pitch); if (lim < need) { for (const u of [0.18, 0.36, 0.54]) if (pitch + u < 1.35 && room(this.yaw, pitch + u) >= need) { up = u; break; } if (!up) { for (const a of [0.3, -0.3, 0.6, -0.6, 0.95, -0.95, 1.35, -1.35, 1.8, -1.8, 2.4, -2.4]) if (room(this.yaw + a, pitch) >= need) { if (this.orbitT <= 0) this.yaw += Math.sign(a) * Math.min(Math.abs(a), dt * 2.6); break; } if (room(this.yaw, pitch) < FLOOR && this.orbitT > 0) up = Math.max(0, Math.min(0.54, 1.2 - pitch)); } }
+      this.camUp += (up - this.camUp) * Math.min(1, dt * 5); pitch += this.camUp; D = Math.min(D, Math.max(FLOOR, room(this.yaw, pitch))); }
     const dx = Math.sin(this.yaw) * Math.cos(pitch), dy = Math.sin(pitch), dz = Math.cos(this.yaw) * Math.cos(pitch); this.cur.d += (D - this.cur.d) * (D < this.cur.d ? Math.min(1, dt * 14) : Math.min(1, dt * 5)); const q = this.cur.d, k = this.shake * 0.25;
     cp.set(this.tgt.x + dx * q + (Math.random() - 0.5) * k, Math.max(this.tgt.y + dy * q, this.inside ? 0.4 : groundY(this.tgt.x + dx * q, this.tgt.z + dz * q) + 0.5) + (Math.random() - 0.5) * k, this.tgt.z + dz * q); this.cam.lookAt(this.tgt); CUT.value.set(cp.distanceTo(this.tgt), this.tgt.y - 1.2, this.inside || this.free || D > 42 ? 0 : 1); this.r.getDrawingBufferSize(RES.value);
   }

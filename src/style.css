@@ -87,3 +87,6 @@ input:not([type=range]),textarea { width:100%; border:0; background:var(--paper2
 .finds .chip.gohome:hover { background:#268048; }
 .code { display:flex; gap:8px; } .code input { flex:1; min-width:0; height:44px; padding:0 12px; font:inherit; font-size:16px; border:2px solid currentColor; border-radius:12px; background:#fff7e8; color:#12302f; }
 .rv { display:inline-flex; gap:4px; align-items:center; }
+/* เปิดหน้าต่างอยู่: ข้อความแจ้งเตือนลงไปล่างจอ ไม่บังหัวหน้าต่าง */
+.sheet.on:not(.cv) ~ .toasts { top:auto; bottom:calc(14px + var(--sab)); }
+.toasts { pointer-events:none; }
