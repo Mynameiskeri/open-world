@@ -2,7 +2,7 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>แฟนในอนาคต</title>
-<meta name="claude:search" content="เกมเลือกแฟนในอนาคตแบบมีแต้มจำกัด ภาษาไทย สำหรับผู้ใหญ่ มี 40 แต้มแบ่งให้ 20 ปัจจัย เช่น หน้าตา รายได้ นิสัย และความสัมพันธ์ อยากได้อะไรเพิ่มต้องลดอย่างอื่น รูปวาดแฟนเปลี่ยนตามที่เลือก แล้วสรุปเป็นการ์ดพร้อมข้อดี ข้อแลก และเรื่องที่จะทะเลาะกัน สีชมพูสด Future partner builder, trade-off quiz.">
+<meta name="claude:search" content="เกมเลือกแฟนในอนาคตแบบมีแต้มจำกัด ภาษาไทย สำหรับผู้ใหญ่ มี 40 แต้มแบ่งให้ 20 ปัจจัย เช่น หน้าตา รายได้ นิสัย และความสัมพันธ์ อยากได้อะไรเพิ่มต้องลดอย่างอื่น รูปวาดแฟนเปลี่ยนตามที่เลือก มีรูปเทียบหน้าตาและหุ่น 5 ระดับ แล้วสรุปเป็นการ์ดพร้อมข้อดี ข้อแลก และเรื่องที่จะทะเลาะกัน สีชมพูสด Future partner builder, trade-off quiz.">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--pink:light-dark(#ff86a6,#5c1034);--bg:light-dark(#fff8f8,#250716);--ink:light-dark(#3a0822,#ffe9ef);--soft:light-dark(#ffdbe4,#45102a);--red:light-dark(#c4123f,#ff7f9f);--dim:light-dark(#77405a,#d9a5b8);--gold:#ffc928;--deep:#3a0822}
@@ -18,11 +18,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .band{padding:clamp(24px,4vw,56px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
 .pink{background:var(--pink)}
 .top{display:grid;gap:8px;margin-bottom:20px}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
 .stage{position:sticky;top:12px}
 .pic{position:relative;border-radius:22px;overflow:hidden;background:#ffd6c2}
 .pic svg{display:block;width:100%;height:auto}
-#stagepic svg{height:min(56vh,600px)}
+#stagepic svg{height:min(62vh,620px)}
 .say{position:absolute;left:12px;top:12px;max-width:46%;background:#fff;color:#3a0822;border-radius:16px 16px 16px 4px;padding:8px 13px;font-size:15px;line-height:1.4;font-weight:500}
 .purse{border:1px solid #ffffff30;background:var(--deep);color:#fff;border-radius:18px;padding:14px 18px;margin-top:10px}
 .purse b{font:600 30px/1.1 Mitr,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -45,6 +45,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
 .seg button{height:44px;border:0;border-radius:8px;background:var(--soft);font-weight:600;font-size:15px;color:var(--ink)}
 .seg button.on{background:light-dark(#e8265a,#ff7f9f);color:light-dark(#fff,#3a0822)}.seg button.at{box-shadow:inset 0 -5px 0 var(--gold)}
+.seg button:has(svg){height:auto;padding:4px 2px 7px;overflow:hidden}.seg button.on:has(svg):not(.at){background:var(--soft);color:var(--ink)}.seg svg{display:block;width:100%;height:auto;max-height:130px}
 .f p{font-size:15px}
 .res{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
 .id{background:var(--deep);color:#fff;border-radius:0 0 22px 22px;padding:14px 20px}.id b{font:600 26px/1.3 Mitr,sans-serif;display:block}.res .pic{border-radius:22px 22px 0 0}
@@ -142,7 +143,9 @@ f:{n:'ขนาดหน้าอก',hi:'หน้าอกใหญ่',lo:'�
 const PAIR=[['face','money',3,'หน้าดีแล้วรวยด้วย คนแย่งกันเยอะ'],['face','size',2,'หน้าดีแล้วยังใหญ่ หายาก'],['face','loyal',2,'หน้าดีแล้วไม่วอกแวก มีคนเข้าหาตลอด'],['money','time',3,'งานเงินดีมักกินเวลา'],['job','home',2,'งานรุ่งแล้วยังกลับมาทำกับข้าว'],['style','save',2,'เสื้อผ้าดีๆ กับเงินเก็บ แย่งกัน'],['romance','save',2,'ดอกไม้กับเงินเก็บ แย่งกัน'],['height','body',1,'สูงแล้วฟิตด้วย'],['smart','calm',1,'ฉลาดแล้วไม่หงุดหงิดกับใคร'],['bed','size',1,'ได้ทั้งขนาดและความใส่ใจ']];
 const PRE=[['หน้าตามาก่อน',{face:5,style:4,body:4},['money','save','size','time','loyal','job']],['รวยมาก่อน',{money:5,job:5},['time','home','romance','face','body','humor']],['อยู่ด้วยสบายใจ',{kind:4,loyal:4,calm:4,talk:5},['face','money','height','style','size','body']],['สายแซ่บ',{bed:5,size:4,body:4},['save','family','home','smart','job','money']]];
 const NM={f:['มินตรา','พลอยใส','ณิชา','แก้ว','ข้าวหอม','ใบเฟิร์น','อรอุมา','ฟ้า'],m:['ธันวา','ภูผา','กันต์','ต้นน้ำ','ปกรณ์','เจษ','นที','โอม']};
-const I=f=>f.k==='size'?{...f,...SZ[S.g]}:f.k==='height'?{...f,d:CM[S.g].map(c=>'ประมาณ '+c+' ซม.')}:f;
+const FD={f:['หน้าจืด สิวขึ้น ผมฟู','ธรรมดา แต่มองนานๆ ก็น่ารัก','น่ารักแบบคนข้างบ้าน','สวยจนเพื่อนถามว่าใคร','สวยเหมือนนางเอกละคร'],m:['หน้าจืด สิวขึ้น ผมฟู','ธรรมดา แต่มองนานๆ ก็น่ารัก','ดูดีแบบคนข้างบ้าน','หล่อจนเพื่อนถามว่าใคร','หล่อเหมือนพระเอกละคร']};
+const BD={f:['ตัวใหญ่ นุ่มเต็มกอด','อวบ มีพุงนิดๆ','สมส่วนทั่วไป','กระชับ เข้ายิมประจำ','เอวคอดเหมือนนางแบบ'],m:['ตัวใหญ่ พุงนำหน้า','ท้วม มีพุงนิดๆ','สมส่วนทั่วไป','ไหล่กว้าง เข้ายิมประจำ','กล้ามแน่นเหมือนนายแบบ']};
+const I=f=>f.k==='face'?{...f,d:FD[S.g]}:f.k==='body'?{...f,d:BD[S.g]}:f.k==='size'?{...f,...SZ[S.g]}:f.k==='height'?{...f,d:CM[S.g].map(c=>'ประมาณ '+c+' ซม.')}:f;
 const mid=()=>Object.fromEntries(F.map(f=>[f.k,3]));
 const pairs=L=>PAIR.filter(p=>L[p[0]]>=4&&L[p[1]]>=4);
 const spent=L=>F.reduce((a,f)=>a+COST[L[f.k]],0)+pairs(L).reduce((a,p)=>a+p[2],0);
@@ -159,7 +162,8 @@ S.L=preset(PRE[0]);
 const ok=d=>d&&(d.g==='f'||d.g==='m')&&d.L&&F.every(f=>d.L[f.k]>=1&&d.L[f.k]<=5)&&d.age>=20&&d.age<=60&&[d.hair,d.hc,d.tone,d.nm].every(Number.isInteger);
 
 // ---------- รูปวาด ----------
-function art(){const{L,g,age}=S,m=g==='m',T=[['#ffe3d3','#f2bfa9'],['#f8d0ae','#e2a57f'],['#dca172','#bd7c50'],['#a86d47','#854f30']][S.tone],HC=[['#2b1a22','#4a303b'],['#6b3e26','#8f5a3a'],['#d9a441','#f0c66e'],['#7d1f2c','#a63a45']][S.hc],[sk,sh]=T,[h1,h2]=HC,old=age>=48;
+const self_=()=>S;
+function art(S=self_(),mode){const{L,g,age}=S,m=g==='m',T=[['#ffe3d3','#f2bfa9'],['#f8d0ae','#e2a57f'],['#dca172','#bd7c50'],['#a86d47','#854f30']][S.tone],HC=[['#2b1a22','#4a303b'],['#6b3e26','#8f5a3a'],['#d9a441','#f0c66e'],['#7d1f2c','#a63a45']][S.hc],[sk,sh]=T,[h1,h2]=HC,old=age>=48;
 const r=(x,y,w,h,c,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`,c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,s=(d,f,w=3)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 // วิวตามรายได้
 const win=(x,y,a,b,n,mm,col='#fff3c4')=>{let o='';for(let i=0;i<n;i++)for(let j=0;j<mm;j++)o+=r(x+i*a,y+j*b,a*.5,b*.5,col);return o};
@@ -170,46 +174,81 @@ const V=[
 ()=>r(0,0,400,500,'#f3896b')+r(0,0,400,120,'#e5647a')+c(300,190,46,'#ffdd8a')+r(0,190,50,140,'#8a3d63')+p('M60 330V120l24-44 24 44v210z','#732e57')+r(118,170,54,160,'#8a3d63')+r(240,210,50,120,'#9a4a6c')+p('M330 330V150q28-36 56 0v180z','#732e57')+win(70,140,15,24,2,7)+win(340,170,16,24,3,6)+r(0,325,400,175,'#c9546f')+s('M30 352h90M260 346h100M300 380h80M10 392h70','#ffc79a',4),
 ()=>r(0,0,400,500,'#8fdcea')+c(318,82,36,'#fff3bd')+r(0,230,400,80,'#2fa3bd')+p('M0 300h400v200H0z','#f4e2bf')+p('M0 330h400v60H0z','#57cfdc')+s('M20 350h60M300 345h70M330 368h50','#d4fbff',4)+r(0,160,110,150,'#fffaf3')+r(0,148,126,14,'#c98457')+r(16,182,72,70,'#8cc8d8')+s('M368 320Q352 220 372 130','#94653f',12)+['M372 130Q320 92 292 136 334 118 372 130','M372 130Q400 80 420 110 400 110 372 130','M372 130Q344 70 314 82 352 92 372 130','M372 130Q410 140 412 190 396 150 372 130','M372 130Q330 142 322 190 344 150 372 130'].map(d=>p(d,'#2f8a5b')).join('')][L.money-1]();
 // ไม้วัดส่วนสูง
-const cm=CM[g][L.height-1],Y=x=>120+(187-x)*2.1,top=Y(cm);let ru=r(0,104,34,396,'#fff8ec');for(let i=140;i<=190;i+=5)ru+=r(0,Y(i)-1,i%10?6:9,2,'#3a0822');ru+=[150,160,170,180].map(i=>`<text x="32" y="${Y(i)+4}" font-size="11" text-anchor="end" fill="#3a0822" font-family="Anuphan,sans-serif">${i}</text>`).join('')+p(`M36 ${top}l16-9v18z`,'#e8265a');
-// ตัว
-const fat=L.body<=2?(3-L.body)*5:0,fit=L.body>=4?(L.body-3):0,sw=(m?104:82)+fat*1.5+fit*(m?9:4),hw=52+fat*.7,jw=m?40+fat*.5:27+fat,nw=m?25+fit*3:18,CL=[['#8fb7a2','#739d87'],['#f5f0ea','#d9cec6'],['#3f78b5','#2e5d92'],['#7b2849','#5d1a35'],['#26263d','#17172a']][L.style-1];
-const tors=`M${200-sw} 520C${200-sw-2} 400 ${200-sw+8} 352 ${200-nw-22} 334L${200-nw} 322H${200+nw}L${200+nw+22} 334C${200+sw-8} 352 ${200+sw+2} 400 ${200+sw} 520Z`;
+const cm=CM[g][L.height-1],Y=x=>84+(187-x)*1.7,top=Y(cm);let ru=r(0,72,34,428,'#fff8ec');for(let i=140;i<=190;i+=5)ru+=r(0,Y(i)-1,i%10?6:9,2,'#3a0822');ru+=[150,160,170,180].map(i=>`<text x="32" y="${Y(i)+4}" font-size="11" text-anchor="end" fill="#3a0822" font-family="Anuphan,sans-serif">${i}</text>`).join('')+p(`M36 ${top}l16-9v18z`,'#e8265a');
+// ตัว: หุ่นแต่ละระดับมีไหล่ เอว สะโพก แขน ต่างกัน
+const fc=L.face-1,bd=L.body-1,X=(d,v)=>200+d*v;
+const sw=(m?[98,93,97,110,125]:[85,79,75,77,80])[bd],wa=(m?[112,90,74,71,68]:[96,74,58,51,46])[bd],hp=(m?[108,90,77,76,75]:[106,90,76,76,78])[bd],ar=(m?[38,32,27,36,48]:[35,28,21,22,24])[bd],nw=(m?[31,27,25,29,34]:[24,20,18,18,18])[bd],fat=[8,3,0,0,0][bd];
+const hw=[59,55,53,51,50][fc]+fat*.8,CL=[['#8fb7a2','#739d87'],['#f5f0ea','#d9cec6'],['#3f78b5','#2e5d92'],['#7b2849','#5d1a35'],['#26263d','#17172a']][L.style-1];
 let b='';
-if(S.hair===3)b+=p('M138 190C128 90 272 90 262 190C264 270 284 330 266 384Q200 410 134 384C116 330 136 270 138 190Z',h1);
+if(S.hair===3)b+=p(fc===4?'M136 190C118 76 282 76 264 190C262 232 290 250 278 292 268 330 300 350 276 402Q262 418 240 404L160 404Q138 418 124 402C100 350 132 330 122 292 110 250 138 232 136 190Z':'M138 190C128 90 272 90 262 190C264 270 284 330 266 384Q200 410 134 384C116 330 136 270 138 190Z',h1);
 if(S.hair===2)b+=p('M140 190C128 96 272 96 260 190L268 276Q200 300 132 276Z',h1);
 if(S.hair===4)b+=c(200,96,26,h1)+s('M184 92Q200 78 216 92',h2,4);
-b+='<g transform="translate(0 -16)">'+p(tors,CL[0])+p(`M200 334L${200+nw+22} 334C${200+sw-8} 352 ${200+sw+2} 400 ${200+sw} 520H${200+sw*.45}C${200+sw*.6} 440 ${200+sw*.5} 380 200 334Z`,CL[1]);
-b+=p(`M${200-nw} 240V322Q200 ${L.style===1?372:352} ${200+nw} 322V240Z`,sk)+p(`M${200-nw} 262Q200 308 ${200+nw} 258V284Q200 318 ${200-nw} 286Z`,sh);
-if(L.style===1)b+=s(`M${200-nw-4} 322Q200 378 ${200+nw+4} 322`,'#5d8772',6)+`<text x="200" y="432" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Mitr,sans-serif">วิ่งการกุศล</text>`;
+b+='<g transform="translate(0 -16)">';
+for(const d of[-1,1]){const o=sw+ar*(bd===4&&m?.62:.46);
+b+=p(`M${X(d,sw-22)} 338C${X(d,o-2)} 338 ${X(d,o)} 376 ${X(d,o)} 412C${X(d,o-1)} 462 ${X(d,sw+ar*.22)} 480 ${X(d,sw+ar*.3)} 540L${X(d,sw+ar*.2)} 700H${X(d,sw-ar*.5)}L${X(d,sw-ar*.42)} 540C${X(d,sw-ar*.5)} 480 ${X(d,sw-ar*.62)} 440 ${X(d,sw-ar*.6)} 380Z`,L.style>=4?CL[d<0?0:1]:d<0?sk:sh);
+if(L.style<4){b+=p(`M${X(d,sw-22)} 338C${X(d,o)} 338 ${X(d,o+3)} 376 ${X(d,o+3)} 422Q${X(d,sw)} 436 ${X(d,sw-ar*.64)} 426V370Z`,CL[d<0?0:1]);if(bd===4)b+=s(`M${X(d,sw-ar*.2)} 436Q${X(d,sw+ar*.2)} 452 ${X(d,sw+ar*.36)} 440`,d<0?sh:'#00000030',3)}}
+const side=i=>`C${200+sw-2-i} 420 ${200+wa-i} 430 ${200+wa-i} ${bd===0?492:462}C${200+wa-i} ${bd===0?530:500} ${200+hp-i} 520 ${200+hp-i} 560V700`;
+b+=p(`M${200-nw} 320L${200-sw+26} 335Q${200-sw+4} 342 ${200-sw+2} 380C${200-sw+2} 420 ${200-wa} 430 ${200-wa} ${bd===0?492:462}C${200-wa} ${bd===0?530:500} ${200-hp} 520 ${200-hp} 560V700H${200+hp}V560C${200+hp} 520 ${200+wa} ${bd===0?530:500} ${200+wa} ${bd===0?492:462}C${200+wa} 430 ${200+sw-2} 420 ${200+sw-2} 380Q${200+sw-4} 342 ${200+sw-26} 335L${200+nw} 320Z`,CL[0]);
+b+=p(`M${200+sw*.5} 345L${200+sw-26} 335Q${200+sw-4} 342 ${200+sw-2} 380${side(0)}H${200+hp*.55}C${200+hp*.6} 560 ${200+wa*.5} 510 ${200+wa*.55} 460 ${200+wa*.62} 410 ${200+sw*.55} 400 ${200+sw*.5} 345Z`,CL[1]);
+// รอยผ้าบอกรูปร่าง
+if(bd===0)b+=s(`M${200-wa+14} 520Q200 556 ${200+wa-14} 520`,CL[1],4);
+if(bd===1)b+=s(`M${200-wa*.5} 510Q200 524 ${200+wa*.5} 510`,CL[1],3);
+if(bd>=3&&L.style<4)b+=m?s(`M${200-sw*.62} 404Q${200-sw*.3} ${bd===4?428:418} 196 404M204 404Q${200+sw*.3} ${bd===4?428:418} ${200+sw*.62} 404`,CL[1],bd===4?5:3)+(bd===4?s('M200 424V520M176 452Q186 458 196 452M204 452Q214 458 224 452M178 482Q188 488 196 482M204 482Q212 488 222 482',CL[1],3.500):''):s(`M${200-wa+4} 462Q${200-wa+18} 468 ${200-wa+28} 460M${200-wa+6} 474Q${200-wa+16} 478 ${200-wa+24} 473`,CL[1],3);
+b+=p(`M${200-nw} 230V322Q200 ${L.style===1?372:352} ${200+nw} 322V230Z`,sk)+p(`M${200-nw} 268Q200 312 ${200+nw} 264V290Q200 326 ${200-nw} 292Z`,sh);
+if(bd===4)b+=s(`M${200-nw+8} 300L194 334M${200+nw-8} 300L206 334`,sh,3);
+if(L.style===1)b+=s(`M${200-nw-4} 322Q200 378 ${200+nw+4} 322`,'#5d8772',6)+`<text x="200" y="400" text-anchor="middle" font-size="23" font-weight="700" fill="#fff" font-family="Mitr,sans-serif">วิ่งการกุศล</text>`;
 if(L.style===2)b+=s(`M${200-nw-2} 322Q200 360 ${200+nw+2} 322`,'#cabdb3',6);
-if(L.style===3)b+=p(`M${200-nw-4} 314L200 352 176 378 ${200-nw-24} 332Z`,'#5b93cf')+p(`M${200+nw+4} 314L200 352 224 378 ${200+nw+24} 332Z`,'#4a83c0')+s('M200 356V520','#2e5d92',2)+c(200,394,4,'#fff')+c(200,440,4,'#fff');
-if(L.style>=4)b+=p(`M${200-nw} 322L200 ${m?352:358} ${200+nw} 322 ${200+nw+12} 332 200 480 ${200-nw-12} 332Z`,'#fffaf5')+(m&&L.style===5?p('M192 352h16l7 78-15 20-15-20z','#e8265a'):'')+p(`M${200-nw-4} 318L${200-nw-30} 372 ${200-nw-16} 384 200 500 200 462Z`,CL[1])+p(`M${200+nw+4} 318L${200+nw+30} 372 ${200+nw+16} 384 200 500 200 462Z`,CL[0])+(L.style===5?p(`M${200+sw*.5} 420l10-16 8 10 8-9 4 15z`,'#ffc928'):'');
-const ear=8+(L.face<3?3:0);b+='</g>'+c(200-hw,196,ear,sh)+c(200+hw,196,ear,sh);
-if(!m||L.money===5)b+=L.money>=4?c(200-hw-2,211,4.5,'#ffc928')+(m?'':c(200+hw+2,211,4.5,'#ffc928')):'';
-const hd=`M${200-hw} 182C${200-hw-2} 104 ${200+hw+2} 104 ${200+hw} 182C${200+hw} 228 ${200+jw} 268 200 268C${200-jw} 268 ${200-hw} 228 ${200-hw} 182Z`;
-b+=p(hd,sk)+p(`M${200+hw} 182C${200+hw} 228 ${200+jw} 268 200 268C${200+jw*.6} 254 ${200+hw-15} 228 ${200+hw-10} 160Z`,sh+'88');
-// หน้า
-const fc=L.face,ew=8.5+fc*.9,eh=5+fc*.9+(m?0:1),by=m?174:172,ang=L.calm<=2?5:L.calm>=4?-2:0,bw=m?6:fc<3?5:3.5;
-if(L.health>=3||!m)b+=`<ellipse cx="164" cy="218" rx="11" ry="6" fill="#f0506e" opacity=".22"/><ellipse cx="236" cy="218" rx="11" ry="6" fill="#f0506e" opacity=".22"/>`;
-for(const d of[-1,1]){const x=200+d*23,oy=fc===1&&d>0?2:0;b+=`<ellipse cx="${x}" cy="${195+oy}" rx="${ew}" ry="${eh}" fill="#fff"/>`+c(x,195.5+oy,eh*.86,S.hc===2?'#5a3d22':'#2c1510')+c(x+2.2,192.5+oy,eh*.27,'#fff')+s(`M${x-ew} ${195+oy}Q${x} ${195+oy-eh*2.1} ${x+ew} ${195+oy}`,'#2c1510',m?2.6:3.4)+(m?'':s(`M${x+d*ew} ${195+oy}l${d*4.5} -4.5`,'#2c1510',2.6))+s(`M${x-d*12} ${by+ang+oy}Q${x+d*2} ${by-7} ${x+d*14} ${by+1-ang*.4-oy}`,old?'#8a7f83':h1,bw);
- if(L.health<=2)b+=s(`M${x-8} 208Q${x} 213 ${x+8} 208`,sh,2.5);if(age>=42)b+=s(`M${x+d*15} 198l${d*6} -3M${x+d*15} 202l${d*6} 2`,sh,1.8)}
-b+=s(fc>=4?'M201 198Q206 214 203 219 199 222 195 219':'M202 200Q210 214 207 221 200 225 192 221',sh,3);
-if(fc<=2)b+=c(222,236,2.4,'#5a2d20');if(age>=42)b+=s('M176 222Q169 231 171 240M224 222Q231 231 229 240',sh,2);
-const lip=m?'#a9503f':'#d12f52';
-b+=L.humor>=4?p('M180 234Q200 238 220 234 216 254 200 254 184 254 180 234Z','#7d1a2e')+p('M183 235.5Q200 239 217 235.5L215 241Q200 244 185 241Z','#fff'):L.humor===3?s('M183 238Q200 250 217 238',lip,m?3.6:5):s('M187 241Q200 243 213 240',lip,m?3.6:5);
-if(L.smart>=4)b+=['M158 184h32v14q0 12-16 12t-16-12zM210 184h32v14q0 12-16 12t-16-12zM190 190q10-5 20 0M158 188l-9-2M242 188l9-2'].map(d=>s(d,'#3a0822',3)).join('');
+if(L.style===3)b+=p(`M${200-nw-4} 314L200 352 176 378 ${200-nw-24} 332Z`,'#5b93cf')+p(`M${200+nw+4} 314L200 352 224 378 ${200+nw+24} 332Z`,'#4a83c0')+s('M200 356V700','#2e5d92',2)+[394,440,486,532].map(y=>c(200,y,4,'#fff')).join('');
+if(L.style>=4)b+=p(`M${200-nw} 322L200 ${m?352:358} ${200+nw} 322 ${200+nw+12} 332 200 490 ${200-nw-12} 332Z`,'#fffaf5')+(m&&L.style===5?p('M192 352h16l7 78-15 26-15-26z','#e8265a'):'')+p(`M${200-nw-4} 318L${200-nw-30} 372 ${200-nw-16} 384 200 500 200 462Z`,CL[1])+p(`M${200+nw+4} 318L${200+nw+30} 372 ${200+nw+16} 384 200 500 200 462Z`,CL[0])+s('M200 490V700',h1,2)+c(194,510,4,'#ffc928')+(L.style===5?p(`M${200+sw*.45} 414l10-16 8 10 8-9 4 15z`,'#ffc928'):'');
+b+='</g>';
+// หน้า: โครงหน้า ตา จมูก ปาก ผิว ต่างกันทุกระดับ
+const jx=(m?[56,50,46,44,43]:[53,46,41,39,38])[fc]+fat,jy=[240,240,238,236,m?242:231][fc],cw=(m?[30,25,20,18,17]:[25,20,14,11,9])[fc]+fat*.6,cy=[263,266,268,270,m?276:267][fc];
+const ear=[13,11,9,8,8][fc];b+=c(200-hw,196,ear,sh)+c(200+hw,196,ear,sh);
+if(L.money>=4&&(!m||L.money===5))b+=c(200-hw-2,212,4.500,'#ffc928')+(m?'':c(200+hw+2,212,4.500,'#ffc928'));
+b+=p(`M${200-hw-2} 180C${200-hw-5} 84 ${200+hw+5} 84 ${200+hw+2} 180Z`,h1);
+if(fat)b+=p(`M${200-jx+4} 244Q200 ${cy+fat*3.500} ${200+jx-4} 244Z`,sh);
+b+=p(`M${200-hw} 182C${200-hw-2} 104 ${200+hw+2} 104 ${200+hw} 182Q${200+hw} 216 ${200+jx} ${jy}Q${200+jx-7} ${cy-8} ${200+cw} ${cy-1}Q200 ${cy+3} ${200-cw} ${cy-1}Q${200-jx+7} ${cy-8} ${200-jx} ${jy}Q${200-hw} 216 ${200-hw} 182Z`,sk);
+b+=p(`M${200+hw} 182Q${200+hw} 216 ${200+jx} ${jy}Q${200+jx-7} ${cy-8} ${200+cw} ${cy-1}Q${200+jx*.62} 250 ${200+jx*.74} 222 ${200+hw-12} 205 ${200+hw-10} 160Z`,sh+(!m&&fc>=3?'55':'88'));
+if(m&&fc===4)b+=p(`M${200-hw+1} 205Q${200-jx+4} 218 ${200-jx*.5} 238 ${200-jx+1} 234 ${200-jx} ${jy}Q${200-hw} 218 ${200-hw+1} 205Z`,sh+'77');
+if(m&&fc===4)b+=p(`M${200-jx} 232Q176 226 200 226 224 226 ${200+jx} 232L${200+jx} ${jy}Q${200+jx-7} ${cy-8} ${200+cw} ${cy-1}Q200 ${cy+3} ${200-cw} ${cy-1}Q${200-jx+7} ${cy-8} ${200-jx} ${jy}Z`,h1+'1c');
+const ew=(m?[8,9.500,11,12.500,13.500]:[8.500,10.500,12.500,13.500,14.500])[fc],eh=(m?[3.800,5.200,6.800,7.500,7.800]:[4.200,6,8,9.800,11.500])[fc],ex=[27,25,24,24,24][fc],by=m?175:172,ang=L.calm<=2?5:L.calm>=4?-2:0,ink='#2c1510',iris=S.hc===2?'#4b7d9f':fc===4?'#7a4320':'#3d2016';
+if(fc===0)b+=[[160,222],[168,230],[238,216],[190,156],[228,240]].map(([x,y])=>c(x,y,2.800,'#d9534f99')).join('');
+if(fc>=2||L.health>=3)b+=`<ellipse cx="163" cy="219" rx="11" ry="6" fill="#f0506e" opacity="${fc===0?.1:.2}"/><ellipse cx="237" cy="219" rx="11" ry="6" fill="#f0506e" opacity="${fc===0?.1:.2}"/>`;
+for(const d of[-1,1]){const x=200+d*ex,oy=fc===0&&d>0?4:fc===1&&d>0?1.500:0,Y0=195+oy,tl=fc>=3?2.500:fc===0?-2:0;
+const eye=`M${x-d*ew} ${Y0+1}Q${x-d*2} ${Y0-eh*1.700} ${x+d*ew} ${Y0-tl}Q${x+d*2} ${Y0+eh*1.500} ${x-d*ew} ${Y0+1}Z`;
+if(!m&&fc>=3)b+=p(`M${x-d*ew} ${Y0}Q${x} ${Y0-eh*2.200} ${x+d*(ew+5)} ${Y0-tl-3}Z`,fc===4?'#c9587055':'#c9587033');
+b+=p(eye,'#fff')+c(x,Y0-.5,eh*.84,iris)+c(x,Y0-.5,eh*.45,'#140807')+c(x+2.500,Y0-eh*.38,eh*.27,'#fff')+(fc>=3?c(x-2.500,Y0+eh*.3,eh*.14,'#ffffffcc'):'');
+b+=s(`M${x-d*ew} ${Y0+1}Q${x-d*2} ${Y0-eh*1.700} ${x+d*ew} ${Y0-tl}`,ink,m?2.600:[2,2.600,3.200,3.600,3.800][fc]);
+if(fc===0)b+=s(`M${x-ew-1} ${Y0-5}Q${x} ${Y0-9} ${x+ew+1} ${Y0-4}`,sh,3.500);
+if(fc>=3)b+=s(`M${x-d*(ew-3)} ${Y0-eh-1}Q${x} ${Y0-eh*1.700-1} ${x+d*(ew+1)} ${Y0-eh*.7-3}`,sh,2);
+if(!m&&fc>=1)b+=s(`M${x+d*ew} ${Y0-tl}l${d*4} ${-3-fc*.3}`,ink,2.600);
+const bc=old?'#8a7f83':h1,bt=by-[0,1,2,3,4][fc]+oy*1.500;
+b+=fc===0?s(`M${x-d*17} ${bt+ang+3}Q${x} ${bt-3} ${x+d*13} ${bt+4}`,bc,m?8:6):p(`M${x-d*14} ${bt+ang-2}Q${x+d*3} ${bt-8-fc*.7} ${x+d*(16+fc)} ${bt+2-ang*.4}Q${x+d*3} ${bt-3-fc*.5} ${x-d*13} ${bt+ang+(m?5:2.500)}Z`,bc);
+if(L.health<=2||fc===0)b+=s(`M${x-8} ${Y0+12}Q${x} ${Y0+17} ${x+8} ${Y0+12}`,sh,2.500);if(age>=42)b+=s(`M${x+d*(ew+3)} 198l${d*5} -3M${x+d*(ew+3)} 202l${d*5} 2`,sh,1.800)}
+b+=[()=>s('M205 194Q216 214 213 222M186 216Q181 225 189 227 200 232 211 227 219 225 214 216',sh,4),()=>s('M203 196Q213 214 209 222 200 228 190 222',sh,3.500),()=>s('M202 199Q208 214 205 220 200 224 194 220',sh,3),()=>s('M204 190Q204 210 206 216M194 221Q200 225 206 221',sh,2.600),()=>s((m?'M205 186Q203 206 206 215':'')+'M195 219Q200 223 205 219',sh,2.600)+s(m?'M199 188V212':'M200 204V211','#ffffff88',3)][fc]();
+if(fc===1)b+=c(224,238,2.400,'#5a2d20');if(age>=42)b+=s('M176 222Q169 231 171 240M224 222Q231 231 229 240',sh,2);
+const lip=m?'#c27a66':'#d12f52',lw=[14,16,18,18,18][fc],ly=241;
+if(L.humor>=4)b+=p(`M${200-lw-2} ${ly-6}Q200 ${ly-1} ${200+lw+2} ${ly-6}Q${200+lw-4} ${ly+15} 200 ${ly+15} ${200-lw+4} ${ly+15} ${200-lw-2} ${ly-6}Z`,'#7d1a2e')+p(`M${200-lw+1} ${ly-4}Q200 ${ly} ${200+lw-1} ${ly-4}L${200+lw-5} ${ly+4}Q200 ${ly+7} ${200-lw+5} ${ly+4}Z`,fc===0?'#f3e3b5':'#fff')+(fc===0?r(199,ly-2,3,7,'#7d1a2e'):'')+(fc>=3?s(`M${200-lw-2} ${ly-6}Q200 ${ly-1} ${200+lw+2} ${ly-6}`,lip,3):'');
+else{const u=L.humor===3?4:1;b+=fc<2?s(`M${200-lw} ${ly-(fc?u*.6:0)}Q200 ${ly+u*1.500} ${200+lw} ${ly-u*.7}`,lip,fc?3.600:2.800):p(`M${200-lw} ${ly-u}Q192 ${ly-4-fc} 200 ${ly-2-fc*.5} 208 ${ly-4-fc} ${200+lw} ${ly-u}Q200 ${ly+(m?10:12)+fc*1.500} ${200-lw} ${ly-u}Z`,lip)+s(`M${200-lw} ${ly-u}Q200 ${ly+u+2} ${200+lw} ${ly-u}`,'#7d1a2e',1.800)+(fc>=3?s(`M194 ${ly+7}Q200 ${ly+8.500} 206 ${ly+7}`,'#ffffff99',2.400):'')}
+if(L.smart>=4)b+=['M156 183h34v15q0 13-17 13t-17-13zM210 183h34v15q0 13-17 13t-17-13zM190 190q10-5 20 0M156 188l-8-2M244 188l8-2'].map(d=>s(d,'#3a0822',3)).join('');
 // ผมหน้า
 const x0=200-hw-3,x1=200+hw+3;
-const HF=[()=>p(`M${x0} 186C${x0-8} 84 ${x1+8} 84 ${x1} 186L${x1-8} 158Q200 128 ${x0+8} 158Z`,h1)+s('M166 124Q196 104 230 120',h2,5),
-()=>p(`M${x0} 188C${x0-12} 70 ${x1+14} 74 ${x1} 188L${x1-8} 154Q206 152 172 122 168 146 ${x0+7} 156Z`,h1)+s('M178 116Q212 98 242 130',h2,5),
-()=>p(`M${x0-5} 236C${x0-14} 78 ${x1+14} 78 ${x1+5} 236L${x1-8} 168Q200 156 ${x0+8} 168Z`,h1)+s('M164 128Q200 104 238 130',h2,5),
-()=>p(`M${x0-4} 262C${x0-16} 76 ${x1+16} 76 ${x1+4} 262L${x1-9} 176Q240 158 206 138 160 156 ${x0+9} 176Z`,h1)+s('M168 122Q196 102 234 120',h2,5),
-()=>p(`M${x0} 180C${x0-4} 92 ${x1+4} 92 ${x1} 180Q${x1-14} 134 200 132 ${x0+14} 134 ${x0} 180Z`,h1)+s('M176 122L192 110M224 122L208 110',h2,4)];
-b+=HF[S.hair]();if(old)b+=s(`M${x0+5} 172Q${x0+4} 146 ${x0+18} 130M${x1-5} 172Q${x1-4} 146 ${x1-18} 130`,'#c9c0c3',6);
+const HF=[()=>p(`M${x0} 186C${x0-8} 84 ${x1+8} 84 ${x1} 186L${x1-8} 158Q200 128 ${x0+8} 158Z`,h1)+s('M166 128Q196 110 230 124',h2,5),
+()=>p(`M${x0} 188C${x0-12} 70 ${x1+14} 74 ${x1} 188L${x1-8} 154Q206 152 172 122 168 146 ${x0+7} 156Z`,h1)+s('M182 118Q212 102 240 132',h2,5),
+()=>p(`M${x0-5} 236C${x0-14} 78 ${x1+14} 78 ${x1+5} 236L${x1-8} 168Q200 156 ${x0+8} 168Z`,h1)+s('M164 130Q200 108 238 132',h2,5),
+()=>p(`M${x0-4} 262C${x0-16} 76 ${x1+16} 76 ${x1+4} 262L${x1-9} 176Q240 158 206 138 160 156 ${x0+9} 176Z`,h1)+s('M170 126Q198 110 232 126',h2,5),
+()=>p(`M${x0} 180C${x0-4} 92 ${x1+4} 92 ${x1} 180Q${x1-14} 134 200 132 ${x0+14} 134 ${x0} 180Z`,h1)+s('M180 122L192 112M220 122L208 112',h2,4)];
+b+=fc===4?`<g transform="translate(200 182) scale(1.05 1.09) translate(-200 -182)">${HF[S.hair]()}${s('M176 138Q202 120 232 138','#ffffff59',4)}</g>`:HF[S.hair]();
+if(fc===0)b+=s('M176 122Q170 110 160 110M194 118Q194 104 184 100M210 118Q214 104 226 104M228 124Q238 112 246 118M150 150Q138 148 136 138M250 150Q262 148 264 138M144 176Q134 178 132 170M256 176Q266 178 268 170',h1,3);
+if(fc===1)b+=s('M198 120Q196 106 188 105M214 120Q218 108 226 110',h1,3);
+if(old)b+=s(`M${x0+5} 172Q${x0+4} 146 ${x0+18} 130M${x1-5} 172Q${x1-4} 146 ${x1-18} 130`,'#c9c0c3',6);
+const star=(x,y,q)=>p(`M${x} ${y-q}Q${x+q*.15} ${y-q*.15} ${x+q} ${y} ${x+q*.15} ${y+q*.15} ${x} ${y+q} ${x-q*.15} ${y+q*.15} ${x-q} ${y} ${x-q*.15} ${y-q*.15} ${x} ${y-q}Z`,'#fff');
+if(mode){return`<svg viewBox="${mode==='face'?'120 78 160 216':'40 90 320 460'}" aria-hidden="true">${b}</svg>`}
+if(fc===4)b+=star(110,150,17)+star(292,120,20)+star(302,226,12)+star(98,240,10);
 // ของประกอบ
 let pr='';if(L.romance>=4)pr+=p('M292 500L268 420H352L328 500Z','#fff3e2')+p('M310 500L310 420H352L328 500Z','#f3d9bb')+[[280,408],[310,394],[340,408],[296,420],[326,422]].map(([x,y],i)=>c(x,y,18,i%2?'#ffc928':'#e8265a')+s(`M${x-7} ${y}q7-10 13 0q-5 8-9 1`,i%2?'#d99400':'#9b0f36',2.5)).join('');
 if(L.kind>=4)pr+=p('M50 500C44 440 56 432 52 402l16 12q14-5 28 0l16-12c-4 30 10 40 6 98z','#f08a3c')+c(70,432,4,'#2c1510')+c(95,432,4,'#2c1510')+p('M78 441h9l-4.500 5z','#9b3a2a')+s('M82.500 446q-5 6-9 1M82.500 446q5 6 9 1M56 440l-14-3M57 446l-14 3M108 440l14-3M108 446l14 3','#7b3a14',2)+s('M76 410v9M83 409v11M90 410v9','#c0601c',4);
-return`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ภาพวาดแฟนในอนาคต">${V}${ru}<g transform="translate(10 ${top-96})">${b}${p(`M${200-sw} 500h${sw*2}v160h-${sw*2}z`,CL[0])}</g>${pr}</svg>`}
+return`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ภาพวาดแฟนในอนาคต">${V}${ru}<g transform="translate(210 ${top}) scale(.84) translate(-200 -100)">${b}</g>${pr}</svg>`}
 
 // ---------- ข้อความ ----------
 const lv=(k,a,b,c)=>S.L[k]<=2?a:S.L[k]===3?b:c;
@@ -225,6 +264,7 @@ $('fs').innerHTML=G.map((g,i)=>`<div class="grp"><h3>${g}</h3>${F.filter(f=>f.g=
 $('pre').innerHTML=PRE.map((p,i)=>`<button class="btn" data-p="${i}">${p[0]}</button>`).join('')+'<button class="btn" data-p="r">สุ่ม</button><button class="btn" data-p="m">กลางทุกข้อ</button>';
 function draw(){const L=S.L,sp=spent(L),bal=BUD-sp,R=sum();
  for(const k of['g','hair','hc','tone','age'])$(k).value=S[k];$('agev').textContent=S.age;
+ for(const k of['face','body'])for(let n=1;n<6;n++)$(`b-${k}-${n}`).innerHTML=art({...S,L:{...L,[k]:n,humor:3,smart:3,style:k==='body'?2:L.style}},k)+`<span>${n}</span>`;
  $('p1').innerHTML=$('p2').innerHTML=art();$('say').textContent=say();
  for(const f0 of F){const f=I(f0),v=L[f.k];$('n-'+f.k).textContent=f.n;$('c-'+f.k).textContent='ใช้ '+COST[v]+' แต้ม';$('d-'+f.k).textContent=f.d[v-1];for(let n=1;n<6;n++){const b=$(`b-${f.k}-${n}`);b.className=(n<=v?'on':'')+(n===v?' at':'');b.setAttribute('aria-pressed',n===v);b.setAttribute('aria-label',`ระดับ ${n}: ${f.d[n-1]}`)}}
  $('purse').className='purse'+(bal<0?' neg':'');$('left').textContent=bal<0?-bal:bal;$('lefttx').textContent=bal<0?'แต้มที่ยังขาด':'แต้มเหลือ จาก '+BUD;$('mi').style.width=Math.min(100,sp/BUD*100)+'%';
