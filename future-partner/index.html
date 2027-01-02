@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แฟนในอนาคต</title>
+<meta name="claude:search" content="เกมเลือกแฟนในอนาคตแบบมีแต้มจำกัด ภาษาไทย สำหรับผู้ใหญ่ มี 40 แต้มแบ่งให้ 20 ปัจจัย เช่น หน้าตา รายได้ นิสัย และความสัมพันธ์ อยากได้อะไรเพิ่มต้องลดอย่างอื่น รูปวาดแฟนเปลี่ยนตามที่เลือก แล้วสรุปเป็นการ์ดพร้อมข้อดี ข้อแลก และเรื่องที่จะทะเลาะกัน สีชมพูสด Future partner builder, trade-off quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pink:light-dark(#ff86a6,#5c1034);--bg:light-dark(#fff8f8,#250716);--ink:light-dark(#3a0822,#ffe9ef);--soft:light-dark(#ffdbe4,#45102a);--red:light-dark(#c4123f,#ff7f9f);--dim:light-dark(#77405a,#d9a5b8);--gold:#ffc928;--deep:#3a0822}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Anuphan,Thonburi,sans-serif;font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px}#head span{display:inline-block}
+p{margin:0;max-width:65ch}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.pink{background:var(--pink)}
+.top{display:grid;gap:8px;margin-bottom:20px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.stage{position:sticky;top:12px}
+.pic{position:relative;border-radius:22px;overflow:hidden;background:#ffd6c2}
+.pic svg{display:block;width:100%;height:auto}
+#stagepic svg{height:min(56vh,600px)}
+.say{position:absolute;left:12px;top:12px;max-width:46%;background:#fff;color:#3a0822;border-radius:16px 16px 16px 4px;padding:8px 13px;font-size:15px;line-height:1.4;font-weight:500}
+.purse{border:1px solid #ffffff30;background:var(--deep);color:#fff;border-radius:18px;padding:14px 18px;margin-top:10px}
+.purse b{font:600 30px/1.1 Mitr,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.purse.neg b{color:#ff9db4}
+.meter{height:10px;border-radius:9px;background:#ffffff2e;overflow:hidden;margin:8px 0 6px}.meter i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .2s}.neg .meter i{background:#ff7895}
+.purse p{font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips:empty{display:none}
+.chips button{min-height:44px;border:0;border-radius:12px;padding:4px 14px;background:#ffffff26;color:#fff;font-size:15px}.chips .go{background:var(--gold);color:#3a0822;font-weight:600}
+.rare{margin:8px 0 0;padding:8px 0 0;border-top:1px solid #ffffff38;list-style:none;font-size:14px;line-height:1.5}.rare:empty{display:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.opts label{font-weight:600;font-size:15px;display:grid;gap:4px}
+select{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);padding:0 10px;font-size:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:none;padding:4px 14px;font-weight:600;font-size:15px}.btn:hover{background:var(--soft)}.btn:disabled{opacity:.4;cursor:default}
+.btn.main{background:var(--deep);color:#fff;border-color:var(--deep)}
+.panel{background:var(--bg);border-radius:22px;padding:clamp(16px,2.4vw,28px)}
+.grp{margin-top:26px}.grp h3{padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.f{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.f header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.f header b{font-weight:600}.f header span{font-size:14px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
+.seg button{height:44px;border:0;border-radius:8px;background:var(--soft);font-weight:600;font-size:15px;color:var(--ink)}
+.seg button.on{background:light-dark(#e8265a,#ff7f9f);color:light-dark(#fff,#3a0822)}.seg button.at{box-shadow:inset 0 -5px 0 var(--gold)}
+.f p{font-size:15px}
+.res{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.id{background:var(--deep);color:#fff;border-radius:0 0 22px 22px;padding:14px 20px}.id b{font:600 26px/1.3 Mitr,sans-serif;display:block}.res .pic{border-radius:22px 22px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+ul.l{list-style:none;padding:0;margin:8px 0 0}ul.l li{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}ul.l b{display:block;font-weight:600}
+.warn{background:var(--gold);color:#3a0822;border-radius:12px;padding:10px 16px;margin-bottom:16px;font-weight:500}.warn[hidden]{display:none}
+.bars{display:grid;gap:10px;margin-top:12px}.bars div{display:grid;grid-template-columns:8.5em 1fr 3.2em;gap:10px;align-items:center;font-size:15px}.bars i{height:18px;border-radius:5px;background:var(--red);display:block;min-width:3px}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.split{display:flex;height:54px;border-radius:12px;overflow:hidden;margin:12px 0 8px;font-weight:600}.split span{display:grid;place-items:center;overflow:hidden}.split span:first-child{background:#e8265a;color:#fff}.split span:last-child{background:var(--gold);color:#3a0822}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}.three p{margin-top:6px}.three .list{font-size:22px;font-weight:600;line-height:1.45}
+.src{font-size:14px;color:var(--dim)}.pink .src{color:var(--ink)}
+@media(max-width:860px){.work,.res{grid-template-columns:minmax(0,1fr)}.stage{display:contents}.purse{position:sticky;top:6px;z-index:3;margin:0;padding:10px 14px}.purse .rare{display:none}.purse b{font-size:24px}.work{gap:12px}#stagepic svg{height:auto}.three{grid-template-columns:minmax(0,1fr);gap:20px}html{scroll-padding-top:150px}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.neg .chips button:nth-child(n+4):not(.go){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section class="band pink"><div class="in">
+<div class="top"><h1>แฟนในอนาคตของคุณ</h1><p>มี 40 แต้ม พอให้ทุกข้ออยู่ระดับกลางพอดี อยากได้ข้อไหนเด่น ต้องยอมลดข้ออื่น เนื้อหาสำหรับอายุ 18 ปีขึ้นไป</p></div>
+<div class="work">
+<div class="stage">
+<div class="pic" id="stagepic"><div id="p1"></div><div class="say" id="say"></div></div>
+<div class="purse" id="purse"><div aria-live="polite"><b id="left"></b> <span id="lefttx"></span></div><div class="meter"><i id="mi"></i></div><p id="hint"></p><div class="chips" id="chips"></div><ul class="rare" id="rare"></ul></div>
+</div>
+<div class="panel">
+<div class="opts">
+<label>แฟนเป็น<select id="g"><option value="f">ผู้หญิง</option><option value="m">ผู้ชาย</option></select></label>
+<label>ทรงผม<select id="hair"><option value="0">สั้น</option><option value="1">แสกข้าง</option><option value="2">บ๊อบ</option><option value="3">ยาว</option><option value="4">มัดจุก</option></select></label>
+<label>สีผม<select id="hc"><option value="0">ดำ</option><option value="1">น้ำตาล</option><option value="2">บลอนด์</option><option value="3">แดงเข้ม</option></select></label>
+<label>สีผิว<select id="tone"><option value="0">ขาว</option><option value="1">ขาวเหลือง</option><option value="2">น้ำผึ้ง</option><option value="3">เข้ม</option></select></label>
+<label style="grid-column:1/-1"><span>อายุ <span id="agev"></span> ปี</span><input type="range" id="age" min="20" max="60"></label>
+</div>
+<div class="pre" id="pre"></div>
+<div class="pre"><button class="btn" id="undo">ย้อนกลับ</button><button class="btn main" id="see">ดูสรุปแฟนคนนี้</button></div>
+<div id="fs"></div>
+</div></div></div></section>
+
+<section class="band" id="result"><div class="in">
+<div class="warn" id="warn" hidden></div>
+<div class="res">
+<div><div class="pic" id="p2"></div><div class="id"><b id="nm"></b><span id="job"></span></div>
+<div class="pre" style="margin-top:12px"><button class="btn" id="rename">เปลี่ยนชื่อ</button><button class="btn" id="copy">คัดลอกสรุป</button></div><p id="copied" class="src" aria-live="polite"></p></div>
+<div><h2 id="head"></h2>
+<div class="two"><div><h3>สิ่งที่คุณได้</h3><ul class="l" id="got"></ul></div><div><h3>สิ่งที่คุณยอมแลก</h3><ul class="l" id="lost"></ul></div></div>
+<h3 style="margin-top:26px">หนึ่งสัปดาห์ด้วยกัน</h3><ul class="l" id="day"></ul></div>
+</div></div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in two" style="margin-block:0;gap:clamp(24px,5vw,64px)">
+<div><h2>แต้มของคุณไปอยู่ที่ไหน</h2><div class="bars" id="bars"></div></div>
+<div><h2 id="sph"></h2><div class="split" id="split"></div><p id="spt"></p>
+<h3 style="margin-top:24px">เรื่องที่น่าจะทะเลาะกัน</h3><ul class="l" id="fight"></ul></div>
+</div></section>
+
+<section class="band pink"><div class="in"><h2>คนเราเลือกแฟนจากอะไรจริงๆ</h2>
+<div class="three">
+<div><h3>ผู้ชายให้น้ำหนักมากกว่า</h3><p class="list">หน้าตา<br>อายุน้อยกว่าตัวเอง</p></div>
+<div><h3>ผู้หญิงให้น้ำหนักมากกว่า</h3><p class="list">รายได้และอนาคตการงาน<br>อายุมากกว่าตัวเอง</p></div>
+<div><h3>ทั้งสองฝ่ายอยากได้มาก</h3><p class="list">ความใจดี<br>ความฉลาด</p></div>
+</div>
+<p class="src" style="margin-top:10px">ค่าเฉลี่ยจากงานสำรวจ 37 วัฒนธรรมของ Buss (1989) แต่ละคนต่างจากค่าเฉลี่ยได้มาก</p>
+<div class="three" style="margin-top:32px">
+<div><h3>สเปกที่พูดไว้ มักไม่ตรงกับคนที่ชอบจริง</h3><p>ในงานทดลองสปีดเดต สิ่งที่คนบอกว่าสำคัญแทบไม่ช่วยทำนายว่าเขาจะชอบใครเมื่อเจอตัวจริง</p><p class="src">Eastwick และ Finkel (2008)</p></div>
+<div><h3>อยู่กันยืดเพราะความสัมพันธ์ มากกว่าคุณสมบัติ</h3><p>ข้อมูลกว่า 11,000 คู่ชี้ว่า ความรู้สึกว่าอีกฝ่ายจริงจัง การเห็นคุณค่ากัน และความพอใจเรื่องเพศ บอกความสุขของคู่ได้ดีกว่านิสัยเฉพาะตัว</p><p class="src">Joel และคณะ (2020)</p></div>
+<div><h3>ขนาดเป็นเรื่องที่ผู้ชายกังวลเอง</h3><p>ในแบบสำรวจออนไลน์ ผู้หญิงราว 85% พอใจกับขนาดของคู่ตัวเอง แต่ผู้ชายราว 55% เท่านั้นที่พอใจกับของตัวเอง</p><p class="src">Lever, Frederick และ Peplau (2006)</p></div>
+</div>
+<p style="margin-top:28px">ราคาแต้มและคู่ที่แย่งแต้มกันเป็นกติกาของเกม คนจริงหน้าตาดี รวย และนิสัยดีพร้อมกันได้</p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),COST=[0,0,1,2,4,7],BUD=40;
+// k, กลุ่ม, ชื่อ, เห็นตั้งแต่แรก, คำเด่น, คำด้อย, เรื่องทะเลาะ, คำอธิบาย 5 ระดับ
+const G=['รูปลักษณ์','ฐานะ','นิสัย','ความสัมพันธ์','ชีวิตคู่','เรื่องบนเตียง'];
+const F=[
+['face',0,'หน้าตา',1,'หน้าตาดีมาก','หน้าตาธรรมดา','คุณเผลอมองคนอื่น แล้วโดนจับได้',['เดินผ่านแล้วจำไม่ได้','ธรรมดา แต่มองนานๆ ก็น่ารัก','ดูดีเวลายิ้ม','เพื่อนคุณต้องแอบถามว่าใคร','คนทั้งร้านหันมอง']],
+['height',0,'ส่วนสูง',1,'สูงเด่น','ตัวเล็ก','ของบนชั้นสูงไม่มีใครหยิบถึง',[]],
+['body',0,'หุ่น',1,'หุ่นฟิต','ไม่ออกกำลังกาย','ชวนไปเดินเขาแล้วเขาขอรอที่รถ',['เหนื่อยตั้งแต่บันไดชั้นสอง','ตัวนิ่ม กอดอุ่น','สมส่วนทั่วไป','เข้ายิมสัปดาห์ละสามวัน','ฟิตเหมือนนักกีฬา']],
+['style',0,'การแต่งตัว',1,'แต่งตัวดี','แต่งตัวไม่เป็น','ใส่เสื้อคอย้วยไปงานแต่งเพื่อนคุณ',['เสื้อแจกฟรีจากงานวิ่ง','เสื้อยืดตัวเดิมวนไป','สะอาด เรียบร้อย','เลือกเสื้อผ้าเข้ากับงาน','เนี้ยบตั้งแต่หัวจรดเท้า']],
+['money',1,'รายได้ตอนนี้',1,'รวย','เงินไม่ค่อยมี','ใครจ่ายค่าห้องเดือนนี้',['ยืมเงินคุณก่อนสิ้นเดือน','พอใช้ แต่ไม่เหลือเก็บ','จ่ายส่วนของตัวเองได้สบาย','พาไปเที่ยวต่างประเทศทุกปี','ไม่ต้องดูราคาในเมนู']],
+['job',1,'อนาคตการงาน',0,'การงานรุ่ง','ไม่มีแผนเรื่องงาน','ห้าปีแล้วยังบอกว่ากำลังหาตัวเอง',['เปลี่ยนงานทุกสามเดือน','ทำไปวันๆ ไม่อยากโต','งานมั่นคง โตช้าแต่โต','เป็นคนที่หัวหน้าดันขึ้น','กำลังสร้างอะไรที่ใหญ่มาก']],
+['save',1,'วินัยการเงิน',0,'เก็บเงินเก่ง','ใช้เงินมือเติบ','พัสดุมาส่งอีกแล้ว ทั้งที่บอกว่าจะเก็บเงิน',['บัตรเต็มทุกใบ','เงินออกวันที่ 1 หมดวันที่ 10','มีเงินสำรองก้อนเล็ก','ออมก่อนใช้ทุกเดือน','วางแผนเกษียณให้ทั้งสองคนแล้ว']],
+['kind',2,'ความใจดี',0,'ใจดีมาก','เย็นชา','พูดกับพนักงานร้านแบบที่คุณอายแทน',['คิดถึงตัวเองก่อนเสมอ','ดีเฉพาะกับคนที่สนิท','มีน้ำใจตามปกติ','สังเกตว่าคุณเหนื่อยก่อนคุณบอก','แมวจรทั้งซอยรู้จัก']],
+['humor',2,'อารมณ์ขัน',1,'ตลก','ไม่มีมุก','คุณเล่นมุก แล้วเขาถามว่าหมายความว่าอะไร',['ไม่เข้าใจว่าขำตรงไหน','ขำ แต่ช้าไปสามวินาที','คุยแล้วยิ้มได้','ทำให้วันแย่ๆ เบาลง','คุณขำจนปวดท้องทุกวัน']],
+['smart',2,'ความฉลาด',0,'ฉลาด','คิดไม่ทัน','เชื่อข่าวที่ส่งต่อกันในไลน์ทุกข่าว',['โดนหลอกโอนเงินมาแล้วสองรอบ','รู้เท่าที่ต้องใช้','คุยรู้เรื่องทุกเรื่องทั่วไป','มีมุมที่คุณคิดไม่ถึง','ถามอะไรก็ตอบได้ แถมอธิบายง่าย']],
+['calm',2,'คุมอารมณ์',0,'ใจเย็น','อารมณ์ร้อน','เรื่องที่จอดรถกลายเป็นเรื่องใหญ่ทั้งคืน',['ปิดประตูดังทุกครั้งที่ไม่พอใจ','งอนง่าย หายช้า','โกรธเป็น แต่ขอโทษเป็นด้วย','เย็นลงก่อนแล้วค่อยคุย','ไม่เคยขึ้นเสียงใส่คุณ']],
+['loyal',3,'ความซื่อสัตย์',0,'ซื่อสัตย์','ไว้ใจยาก','โทรศัพท์คว่ำหน้าไว้ตลอด',['มีคนคุยอีกสองคน','ไม่นอกใจ แต่ชอบหยอดคนอื่น','ไม่เคยมีเรื่องให้ระแวง','บอกทุกคนว่ามีแฟนแล้ว','เลือกคุณคนเดียวทุกครั้ง']],
+['time',3,'เวลาให้กัน',0,'มีเวลาให้เสมอ','ไม่ค่อยมีเวลา','ยกเลิกนัดตอนคุณแต่งตัวเสร็จแล้ว',['เจอกันเดือนละครั้ง','ตอบข้อความตอนตีหนึ่ง','ได้เจอกันทุกสุดสัปดาห์','กินข้าวเย็นด้วยกันเกือบทุกวัน','คุณมาก่อนตารางงานเสมอ']],
+['talk',3,'การสื่อสาร',0,'คุยกันรู้เรื่อง','ไม่ค่อยพูด','ถามว่าเป็นอะไร ตอบว่าเปล่า สามวันติด',['เงียบใส่จนคุณต้องเดา','พูดเมื่อทนไม่ไหวแล้ว','คุยกันได้ถ้าคุณเริ่ม','บอกตรงๆ โดยไม่ทำร้ายใจ','เรื่องยากแค่ไหนก็คุยจบ']],
+['romance',3,'ความโรแมนติก',0,'โรแมนติก','ไม่โรแมนติก','ลืมวันครบรอบเป็นปีที่สอง',['ถามว่าวันนี้วันอะไร','ให้ของขวัญเป็นเงินโอน','จำวันสำคัญได้','มีดอกไม้มาแบบไม่มีเหตุผล','เขียนจดหมายให้ทุกปี']],
+['family',4,'เข้ากับครอบครัว',0,'ครอบครัวรัก','ไม่ถูกกับที่บ้าน','สงกรานต์นี้จะกลับบ้านใคร',['แม่คุณไม่ให้เข้าบ้าน','ไปงานรวมญาติแล้วนั่งเล่นมือถือ','สุภาพ เข้ากันได้','ช่วยแม่คุณล้างจานเอง','แม่คุณโทรหาเขาก่อนโทรหาคุณ']],
+['home',4,'งานบ้าน',0,'ดูแลบ้านเก่ง','ไม่ทำงานบ้าน','จานในอ่างใครจะล้าง',['ถุงเท้าอยู่ทุกที่ยกเว้นตะกร้า','ทำเมื่อโดนบอก','แบ่งกันคนละครึ่ง','ทำเองโดยไม่ต้องขอ','บ้านสะอาด แถมกับข้าวอร่อย']],
+['health',4,'ดูแลสุขภาพ',0,'สุขภาพดี','ไม่ดูแลสุขภาพ','ไอมาสองเดือนแล้วไม่ยอมไปหาหมอ',['นอนตีสาม กินมาม่าทุกมื้อ','ตรวจสุขภาพครั้งล่าสุดจำไม่ได้','กินนอนพอใช้ได้','นอนเป็นเวลา ไม่สูบบุหรี่','จะอยู่แก่ไปกับคุณแบบแข็งแรง']],
+['bed',5,'ความเข้ากันบนเตียง',0,'เข้ากันบนเตียง','ไม่เข้ากันบนเตียง','ความต้องการไม่ตรงกัน แต่ไม่มีใครเริ่มพูด',['ต้องการไม่ตรงกันเลย','นานๆ ทีจะตรงกัน','พอใจกันทั้งคู่','ใส่ใจว่าคุณชอบอะไร','เข้ากันจนไม่ต้องอธิบาย']],
+['size',5,'',0,'','','',[]]
+].map(a=>({k:a[0],g:a[1],n:a[2],s:a[3],hi:a[4],lo:a[5],q:a[6],d:a[7]}));
+const CM={f:[148,154,160,167,175],m:[160,166,172,179,187]};
+const SZ={m:{n:'ขนาดอวัยวะเพศ',hi:'ขนาดใหญ่',lo:'ขนาดเล็ก',q:'เขากังวลเรื่องขนาดมากกว่าที่คุณกังวล',d:['เล็กกว่าค่าเฉลี่ยชัดเจน','ค่อนไปทางเล็ก','ขนาดเฉลี่ย','ใหญ่กว่าค่าเฉลี่ย','ใหญ่มาก']},
+f:{n:'ขนาดหน้าอก',hi:'หน้าอกใหญ่',lo:'หน้าอกเล็ก',q:'เธอกังวลเรื่องรูปร่างมากกว่าที่คุณกังวล',d:['แบน','ค่อนไปทางเล็ก','ขนาดเฉลี่ย','ใหญ่กว่าค่าเฉลี่ย','ใหญ่มาก']}};
+const PAIR=[['face','money',3,'หน้าดีแล้วรวยด้วย คนแย่งกันเยอะ'],['face','size',2,'หน้าดีแล้วยังใหญ่ หายาก'],['face','loyal',2,'หน้าดีแล้วไม่วอกแวก มีคนเข้าหาตลอด'],['money','time',3,'งานเงินดีมักกินเวลา'],['job','home',2,'งานรุ่งแล้วยังกลับมาทำกับข้าว'],['style','save',2,'เสื้อผ้าดีๆ กับเงินเก็บ แย่งกัน'],['romance','save',2,'ดอกไม้กับเงินเก็บ แย่งกัน'],['height','body',1,'สูงแล้วฟิตด้วย'],['smart','calm',1,'ฉลาดแล้วไม่หงุดหงิดกับใคร'],['bed','size',1,'ได้ทั้งขนาดและความใส่ใจ']];
+const PRE=[['หน้าตามาก่อน',{face:5,style:4,body:4},['money','save','size','time','loyal','job']],['รวยมาก่อน',{money:5,job:5},['time','home','romance','face','body','humor']],['อยู่ด้วยสบายใจ',{kind:4,loyal:4,calm:4,talk:5},['face','money','height','style','size','body']],['สายแซ่บ',{bed:5,size:4,body:4},['save','family','home','smart','job','money']]];
+const NM={f:['มินตรา','พลอยใส','ณิชา','แก้ว','ข้าวหอม','ใบเฟิร์น','อรอุมา','ฟ้า'],m:['ธันวา','ภูผา','กันต์','ต้นน้ำ','ปกรณ์','เจษ','นที','โอม']};
+const I=f=>f.k==='size'?{...f,...SZ[S.g]}:f.k==='height'?{...f,d:CM[S.g].map(c=>'ประมาณ '+c+' ซม.')}:f;
+const mid=()=>Object.fromEntries(F.map(f=>[f.k,3]));
+const pairs=L=>PAIR.filter(p=>L[p[0]]>=4&&L[p[1]]>=4);
+const spent=L=>F.reduce((a,f)=>a+COST[L[f.k]],0)+pairs(L).reduce((a,p)=>a+p[2],0);
+const refund=(L,k)=>spent(L)-spent({...L,[k]:L[k]-1});
+const rivals=k=>PAIR.filter(p=>p[0]===k||p[1]===k).map(p=>p[0]===k?p[1]:p[0]);
+function settle(L,keep,order=[]){L={...L};let n=0;while(spent(L)>BUD&&n++<200){
+ let c=order.find(k=>L[k]>1&&!keep.includes(k));
+ if(!c){const a=F.map(f=>f.k).filter(k=>L[k]>1&&!keep.includes(k));const r=a.filter(k=>keep.some(z=>rivals(z).includes(k)));const u=r.length?r:a.length?a:F.map(f=>f.k).filter(k=>L[k]>1);c=u[Math.random()*u.length|0]}
+ L[c]--}return L}
+const preset=p=>settle({...mid(),...p[1]},Object.keys(p[1]),p[2]);
+function rnd(){const L=Object.fromEntries(F.map(f=>[f.k,1]));let n=0;while(n++<400){const k=F[Math.random()*F.length|0].k;if(L[k]<5){const N={...L,[k]:L[k]+1};if(spent(N)<=BUD)Object.assign(L,N)}}return L}
+let S={g:'f',age:28,hair:3,hc:0,tone:1,nm:0,last:'face',L:null},H=[];
+S.L=preset(PRE[0]);
+const ok=d=>d&&(d.g==='f'||d.g==='m')&&d.L&&F.every(f=>d.L[f.k]>=1&&d.L[f.k]<=5)&&d.age>=20&&d.age<=60&&[d.hair,d.hc,d.tone,d.nm].every(Number.isInteger);
+
+// ---------- รูปวาด ----------
+function art(){const{L,g,age}=S,m=g==='m',T=[['#ffe3d3','#f2bfa9'],['#f8d0ae','#e2a57f'],['#dca172','#bd7c50'],['#a86d47','#854f30']][S.tone],HC=[['#2b1a22','#4a303b'],['#6b3e26','#8f5a3a'],['#d9a441','#f0c66e'],['#7d1f2c','#a63a45']][S.hc],[sk,sh]=T,[h1,h2]=HC,old=age>=48;
+const r=(x,y,w,h,c,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`,c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,s=(d,f,w=3)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// วิวตามรายได้
+const win=(x,y,a,b,n,mm,col='#fff3c4')=>{let o='';for(let i=0;i<n;i++)for(let j=0;j<mm;j++)o+=r(x+i*a,y+j*b,a*.5,b*.5,col);return o};
+const V=[
+()=>r(0,0,400,500,'#cfae96')+[0,1,2,3,4,5,6,7,8,9].map(i=>r(i*42,0,20,500,'#c29f86')).join('')+s('M0 92 Q200 118 400 88','#5d4a44',3)+p('M20 97h46l8 12-10 8v46H22v-46l-10-8z','#4d8fb0')+p('M300 102h60l-6 62h-20l-4-36-6 36h-20z','#39507c')+r(300,210,90,58,'#eee6dd',5)+c(345,239,22,'#cabfb5')+c(345,239,7,'#8d827b'),
+()=>r(0,0,400,500,'#f9c9a0')+r(0,110,120,390,'#d98a6a')+r(120,70,120,430,'#8cb7a8')+r(240,130,170,370,'#e6b65c')+win(16,135,36,56,3,4,'#7a4a44')+win(140,100,36,56,3,4,'#3f6b62')+win(262,160,40,56,4,4,'#8a5a2a')+s('M0 60 Q200 96 400 50M0 76 Q200 116 400 70','#4a303b',2)+r(330,20,9,480,'#6e5a58'),
+()=>r(0,0,400,500,'#a9dcea')+c(325,80,30,'#fff0b8')+r(0,150,90,350,'#7fb3c9')+r(100,90,80,410,'#5f95b3')+r(300,170,110,330,'#7fb3c9')+r(215,130,80,370,'#4b7d9f')+win(112,110,20,28,3,8)+win(226,150,22,28,3,8)+win(10,170,24,30,3,7,'#d8eef4')+win(312,190,24,30,4,7,'#d8eef4'),
+()=>r(0,0,400,500,'#f3896b')+r(0,0,400,120,'#e5647a')+c(300,190,46,'#ffdd8a')+r(0,190,50,140,'#8a3d63')+p('M60 330V120l24-44 24 44v210z','#732e57')+r(118,170,54,160,'#8a3d63')+r(240,210,50,120,'#9a4a6c')+p('M330 330V150q28-36 56 0v180z','#732e57')+win(70,140,15,24,2,7)+win(340,170,16,24,3,6)+r(0,325,400,175,'#c9546f')+s('M30 352h90M260 346h100M300 380h80M10 392h70','#ffc79a',4),
+()=>r(0,0,400,500,'#8fdcea')+c(318,82,36,'#fff3bd')+r(0,230,400,80,'#2fa3bd')+p('M0 300h400v200H0z','#f4e2bf')+p('M0 330h400v60H0z','#57cfdc')+s('M20 350h60M300 345h70M330 368h50','#d4fbff',4)+r(0,160,110,150,'#fffaf3')+r(0,148,126,14,'#c98457')+r(16,182,72,70,'#8cc8d8')+s('M368 320Q352 220 372 130','#94653f',12)+['M372 130Q320 92 292 136 334 118 372 130','M372 130Q400 80 420 110 400 110 372 130','M372 130Q344 70 314 82 352 92 372 130','M372 130Q410 140 412 190 396 150 372 130','M372 130Q330 142 322 190 344 150 372 130'].map(d=>p(d,'#2f8a5b')).join('')][L.money-1]();
+// ไม้วัดส่วนสูง
+const cm=CM[g][L.height-1],Y=x=>120+(187-x)*2.1,top=Y(cm);let ru=r(0,104,34,396,'#fff8ec');for(let i=140;i<=190;i+=5)ru+=r(0,Y(i)-1,i%10?6:9,2,'#3a0822');ru+=[150,160,170,180].map(i=>`<text x="32" y="${Y(i)+4}" font-size="11" text-anchor="end" fill="#3a0822" font-family="Anuphan,sans-serif">${i}</text>`).join('')+p(`M36 ${top}l16-9v18z`,'#e8265a');
+// ตัว
+const fat=L.body<=2?(3-L.body)*5:0,fit=L.body>=4?(L.body-3):0,sw=(m?104:82)+fat*1.5+fit*(m?9:4),hw=52+fat*.7,jw=m?40+fat*.5:27+fat,nw=m?25+fit*3:18,CL=[['#8fb7a2','#739d87'],['#f5f0ea','#d9cec6'],['#3f78b5','#2e5d92'],['#7b2849','#5d1a35'],['#26263d','#17172a']][L.style-1];
+const tors=`M${200-sw} 520C${200-sw-2} 400 ${200-sw+8} 352 ${200-nw-22} 334L${200-nw} 322H${200+nw}L${200+nw+22} 334C${200+sw-8} 352 ${200+sw+2} 400 ${200+sw} 520Z`;
+let b='';
+if(S.hair===3)b+=p('M138 190C128 90 272 90 262 190C264 270 284 330 266 384Q200 410 134 384C116 330 136 270 138 190Z',h1);
+if(S.hair===2)b+=p('M140 190C128 96 272 96 260 190L268 276Q200 300 132 276Z',h1);
+if(S.hair===4)b+=c(200,96,26,h1)+s('M184 92Q200 78 216 92',h2,4);
+b+='<g transform="translate(0 -16)">'+p(tors,CL[0])+p(`M200 334L${200+nw+22} 334C${200+sw-8} 352 ${200+sw+2} 400 ${200+sw} 520H${200+sw*.45}C${200+sw*.6} 440 ${200+sw*.5} 380 200 334Z`,CL[1]);
+b+=p(`M${200-nw} 240V322Q200 ${L.style===1?372:352} ${200+nw} 322V240Z`,sk)+p(`M${200-nw} 262Q200 308 ${200+nw} 258V284Q200 318 ${200-nw} 286Z`,sh);
+if(L.style===1)b+=s(`M${200-nw-4} 322Q200 378 ${200+nw+4} 322`,'#5d8772',6)+`<text x="200" y="432" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Mitr,sans-serif">วิ่งการกุศล</text>`;
+if(L.style===2)b+=s(`M${200-nw-2} 322Q200 360 ${200+nw+2} 322`,'#cabdb3',6);
+if(L.style===3)b+=p(`M${200-nw-4} 314L200 352 176 378 ${200-nw-24} 332Z`,'#5b93cf')+p(`M${200+nw+4} 314L200 352 224 378 ${200+nw+24} 332Z`,'#4a83c0')+s('M200 356V520','#2e5d92',2)+c(200,394,4,'#fff')+c(200,440,4,'#fff');
+if(L.style>=4)b+=p(`M${200-nw} 322L200 ${m?352:358} ${200+nw} 322 ${200+nw+12} 332 200 480 ${200-nw-12} 332Z`,'#fffaf5')+(m&&L.style===5?p('M192 352h16l7 78-15 20-15-20z','#e8265a'):'')+p(`M${200-nw-4} 318L${200-nw-30} 372 ${200-nw-16} 384 200 500 200 462Z`,CL[1])+p(`M${200+nw+4} 318L${200+nw+30} 372 ${200+nw+16} 384 200 500 200 462Z`,CL[0])+(L.style===5?p(`M${200+sw*.5} 420l10-16 8 10 8-9 4 15z`,'#ffc928'):'');
+const ear=8+(L.face<3?3:0);b+='</g>'+c(200-hw,196,ear,sh)+c(200+hw,196,ear,sh);
+if(!m||L.money===5)b+=L.money>=4?c(200-hw-2,211,4.5,'#ffc928')+(m?'':c(200+hw+2,211,4.5,'#ffc928')):'';
+const hd=`M${200-hw} 182C${200-hw-2} 104 ${200+hw+2} 104 ${200+hw} 182C${200+hw} 228 ${200+jw} 268 200 268C${200-jw} 268 ${200-hw} 228 ${200-hw} 182Z`;
+b+=p(hd,sk)+p(`M${200+hw} 182C${200+hw} 228 ${200+jw} 268 200 268C${200+jw*.6} 254 ${200+hw-15} 228 ${200+hw-10} 160Z`,sh+'88');
+// หน้า
+const fc=L.face,ew=8.5+fc*.9,eh=5+fc*.9+(m?0:1),by=m?174:172,ang=L.calm<=2?5:L.calm>=4?-2:0,bw=m?6:fc<3?5:3.5;
+if(L.health>=3||!m)b+=`<ellipse cx="164" cy="218" rx="11" ry="6" fill="#f0506e" opacity=".22"/><ellipse cx="236" cy="218" rx="11" ry="6" fill="#f0506e" opacity=".22"/>`;
+for(const d of[-1,1]){const x=200+d*23,oy=fc===1&&d>0?2:0;b+=`<ellipse cx="${x}" cy="${195+oy}" rx="${ew}" ry="${eh}" fill="#fff"/>`+c(x,195.5+oy,eh*.86,S.hc===2?'#5a3d22':'#2c1510')+c(x+2.2,192.5+oy,eh*.27,'#fff')+s(`M${x-ew} ${195+oy}Q${x} ${195+oy-eh*2.1} ${x+ew} ${195+oy}`,'#2c1510',m?2.6:3.4)+(m?'':s(`M${x+d*ew} ${195+oy}l${d*4.5} -4.5`,'#2c1510',2.6))+s(`M${x-d*12} ${by+ang+oy}Q${x+d*2} ${by-7} ${x+d*14} ${by+1-ang*.4-oy}`,old?'#8a7f83':h1,bw);
+ if(L.health<=2)b+=s(`M${x-8} 208Q${x} 213 ${x+8} 208`,sh,2.5);if(age>=42)b+=s(`M${x+d*15} 198l${d*6} -3M${x+d*15} 202l${d*6} 2`,sh,1.8)}
+b+=s(fc>=4?'M201 198Q206 214 203 219 199 222 195 219':'M202 200Q210 214 207 221 200 225 192 221',sh,3);
+if(fc<=2)b+=c(222,236,2.4,'#5a2d20');if(age>=42)b+=s('M176 222Q169 231 171 240M224 222Q231 231 229 240',sh,2);
+const lip=m?'#a9503f':'#d12f52';
+b+=L.humor>=4?p('M180 234Q200 238 220 234 216 254 200 254 184 254 180 234Z','#7d1a2e')+p('M183 235.5Q200 239 217 235.5L215 241Q200 244 185 241Z','#fff'):L.humor===3?s('M183 238Q200 250 217 238',lip,m?3.6:5):s('M187 241Q200 243 213 240',lip,m?3.6:5);
+if(L.smart>=4)b+=['M158 184h32v14q0 12-16 12t-16-12zM210 184h32v14q0 12-16 12t-16-12zM190 190q10-5 20 0M158 188l-9-2M242 188l9-2'].map(d=>s(d,'#3a0822',3)).join('');
+// ผมหน้า
+const x0=200-hw-3,x1=200+hw+3;
+const HF=[()=>p(`M${x0} 186C${x0-8} 84 ${x1+8} 84 ${x1} 186L${x1-8} 158Q200 128 ${x0+8} 158Z`,h1)+s('M166 124Q196 104 230 120',h2,5),
+()=>p(`M${x0} 188C${x0-12} 70 ${x1+14} 74 ${x1} 188L${x1-8} 154Q206 152 172 122 168 146 ${x0+7} 156Z`,h1)+s('M178 116Q212 98 242 130',h2,5),
+()=>p(`M${x0-5} 236C${x0-14} 78 ${x1+14} 78 ${x1+5} 236L${x1-8} 168Q200 156 ${x0+8} 168Z`,h1)+s('M164 128Q200 104 238 130',h2,5),
+()=>p(`M${x0-4} 262C${x0-16} 76 ${x1+16} 76 ${x1+4} 262L${x1-9} 176Q240 158 206 138 160 156 ${x0+9} 176Z`,h1)+s('M168 122Q196 102 234 120',h2,5),
+()=>p(`M${x0} 180C${x0-4} 92 ${x1+4} 92 ${x1} 180Q${x1-14} 134 200 132 ${x0+14} 134 ${x0} 180Z`,h1)+s('M176 122L192 110M224 122L208 110',h2,4)];
+b+=HF[S.hair]();if(old)b+=s(`M${x0+5} 172Q${x0+4} 146 ${x0+18} 130M${x1-5} 172Q${x1-4} 146 ${x1-18} 130`,'#c9c0c3',6);
+// ของประกอบ
+let pr='';if(L.romance>=4)pr+=p('M292 500L268 420H352L328 500Z','#fff3e2')+p('M310 500L310 420H352L328 500Z','#f3d9bb')+[[280,408],[310,394],[340,408],[296,420],[326,422]].map(([x,y],i)=>c(x,y,18,i%2?'#ffc928':'#e8265a')+s(`M${x-7} ${y}q7-10 13 0q-5 8-9 1`,i%2?'#d99400':'#9b0f36',2.5)).join('');
+if(L.kind>=4)pr+=p('M50 500C44 440 56 432 52 402l16 12q14-5 28 0l16-12c-4 30 10 40 6 98z','#f08a3c')+c(70,432,4,'#2c1510')+c(95,432,4,'#2c1510')+p('M78 441h9l-4.500 5z','#9b3a2a')+s('M82.500 446q-5 6-9 1M82.500 446q5 6 9 1M56 440l-14-3M57 446l-14 3M108 440l14-3M108 446l14 3','#7b3a14',2)+s('M76 410v9M83 409v11M90 410v9','#c0601c',4);
+return`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ภาพวาดแฟนในอนาคต">${V}${ru}<g transform="translate(10 ${top-96})">${b}${p(`M${200-sw} 500h${sw*2}v160h-${sw*2}z`,CL[0])}</g>${pr}</svg>`}
+
+// ---------- ข้อความ ----------
+const lv=(k,a,b,c)=>S.L[k]<=2?a:S.L[k]===3?b:c;
+function jobn(){const{money:a,job:j,smart:q}=S.L;return a===5?(j>=4?'เจ้าของธุรกิจ':'ทายาทร้านทอง'):a===4?(q>=4?'วิศวกรซอฟต์แวร์':'ผู้จัดการฝ่ายขาย'):a===3?(q>=4?'ครู':j>=4?'พนักงานบริษัทดาวรุ่ง':'พนักงานออฟฟิศ'):j>=4?'ผู้ก่อตั้งสตาร์ทอัพที่ยังไม่มีกำไร':q>=4?'นักศึกษาปริญญาเอก':'ฟรีแลนซ์ที่งานไม่ค่อยเข้า'}
+function sum(){const L=S.L,A=F.map(I),hi=A.filter(f=>L[f.k]>=4).sort((a,b)=>(b.k===S.last)-(a.k===S.last)||L[b.k]-L[a.k]).sort((a,b)=>L[b.k]-L[a.k]),lo=A.filter(f=>L[f.k]<=2).sort((a,b)=>L[a.k]-L[b.k]);
+return{hi,lo,head:hi.length?hi[0].hi+(hi[1]?' '+hi[1].hi:'')+(lo[0]?' แต่'+lo[0].lo:''):lo.length?'ไม่มีข้อไหนเด่น แต่'+lo[0].lo:'กลางๆ ทุกด้าน ไม่มีอะไรเด่นและไม่มีอะไรพัง',
+day:[['วันทำงาน',lv('time','ต่างคนต่างอยู่ คุยกันแค่ก่อนนอน','ส่งข้อความหากันช่วงพักเที่ยง','กลับมากินข้าวเย็นด้วยกัน')+' '+lv('home','แล้วคุณเป็นคนล้างจาน','แล้วผลัดกันล้างจาน','แล้วครัวก็สะอาดก่อนคุณลุกจากโต๊ะ')],['วันหยุด',lv('money','เดินตลาดนัด หารกันคนละครึ่ง','ดูหนัง กินชาบู','พักโรงแรมริมทะเล')+' '+lv('humor','บรรยากาศเงียบๆ','คุยกันเรื่อยๆ','หัวเราะกันทั้งวัน')],['วันที่ทะเลาะกัน',lv('calm','เสียงดังก่อน','ตึงกันครึ่งวัน','ไม่มีใครขึ้นเสียง')+' '+lv('talk','แล้วเงียบใส่กันหลายวัน','แล้วค่อยๆ คุยกันจนจบ','แล้วนั่งคุยกันจบในคืนนั้น')]]}}
+function say(){const L=S.L;return L.time<=2?'ขอประชุมแป๊บนะ เดี๋ยวโทรกลับ':L.money===1?'สิ้นเดือนคืนแน่นอน':L.romance>=4?'ผ่านร้านดอกไม้พอดี':L.calm<=2?'เปล่า ไม่ได้โกรธ':L.money>=5?'อยากไปไหน จองได้เลย':L.kind>=4?'กินข้าวหรือยัง':L.humor>=4?'มีมุกใหม่ ฟังก่อน':L.save<=2?'อันนี้ลดราคา ไม่นับว่าใช้เงิน':L.talk<=2?'ไม่เป็นไร':'เย็นนี้กินอะไรดี'}
+const li=a=>a.map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('');
+
+// ---------- สร้างหน้า ----------
+$('fs').innerHTML=G.map((g,i)=>`<div class="grp"><h3>${g}</h3>${F.filter(f=>f.g===i).map(f=>`<div class="f"><header><b id="n-${f.k}"></b><span id="c-${f.k}"></span></header><div class="seg" role="group" aria-labelledby="n-${f.k}">${[1,2,3,4,5].map(n=>`<button id="b-${f.k}-${n}" data-k="${f.k}" data-n="${n}">${n}</button>`).join('')}</div><p id="d-${f.k}"></p></div>`).join('')}</div>`).join('');
+$('pre').innerHTML=PRE.map((p,i)=>`<button class="btn" data-p="${i}">${p[0]}</button>`).join('')+'<button class="btn" data-p="r">สุ่ม</button><button class="btn" data-p="m">กลางทุกข้อ</button>';
+function draw(){const L=S.L,sp=spent(L),bal=BUD-sp,R=sum();
+ for(const k of['g','hair','hc','tone','age'])$(k).value=S[k];$('agev').textContent=S.age;
+ $('p1').innerHTML=$('p2').innerHTML=art();$('say').textContent=say();
+ for(const f0 of F){const f=I(f0),v=L[f.k];$('n-'+f.k).textContent=f.n;$('c-'+f.k).textContent='ใช้ '+COST[v]+' แต้ม';$('d-'+f.k).textContent=f.d[v-1];for(let n=1;n<6;n++){const b=$(`b-${f.k}-${n}`);b.className=(n<=v?'on':'')+(n===v?' at':'');b.setAttribute('aria-pressed',n===v);b.setAttribute('aria-label',`ระดับ ${n}: ${f.d[n-1]}`)}}
+ $('purse').className='purse'+(bal<0?' neg':'');$('left').textContent=bal<0?-bal:bal;$('lefttx').textContent=bal<0?'แต้มที่ยังขาด':'แต้มเหลือ จาก '+BUD;$('mi').style.width=Math.min(100,sp/BUD*100)+'%';
+ $('hint').textContent=bal<0?'ต้องยอมลดอะไรสักอย่าง เลือกเลย':bal===0?'ใช้ครบพอดี อยากได้อะไรเพิ่มต้องแลก':'ยังเพิ่มข้ออื่นได้อีก';
+ if(bal<0){const rv=rivals(S.last),c=F.filter(f=>L[f.k]>1&&f.k!==S.last).sort((a,b)=>rv.includes(b.k)-rv.includes(a.k)||refund(L,b.k)-refund(L,a.k)).slice(0,5);$('chips').innerHTML=c.map(f=>`<button data-d="${f.k}">ลด${I(f).n} คืน ${refund(L,f.k)}</button>`).join('')+'<button class="go" data-d="*">ให้โชคชะตาเลือก</button>'}else $('chips').innerHTML='';
+ $('rare').innerHTML=pairs(L).map(p=>`<li>${p[3]} จ่ายเพิ่ม ${p[2]} แต้ม</li>`).join('');
+ $('undo').disabled=!H.length;
+ $('warn').hidden=bal>=0;$('warn').textContent=`แฟนคนนี้ยังเกินงบ ${-bal} แต้ม กลับไปลดบางข้อก่อน ผลจึงจะเป็นของจริง`;
+ const nm=NM[S.g][S.nm%8];$('nm').textContent=`${nm} อายุ ${S.age}`;$('job').textContent=`${jobn()} สูง ${CM[S.g][L.height-1]} ซม.`;$('head').innerHTML=R.head.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+ $('got').innerHTML=li(R.hi.length?R.hi.slice(0,5).map(f=>[f.hi,f.d[L[f.k]-1]]):[['ความพอดี','ไม่มีข้อไหนได้ระดับ 4 ขึ้นไป']]);
+ $('lost').innerHTML=li(R.lo.length?R.lo.slice(0,5).map(f=>[f.lo,f.d[L[f.k]-1]]):[['ความโดดเด่น','ไม่มีข้อไหนต่ำกว่ากลาง']]);
+ $('day').innerHTML=li(R.day);
+ const gs=G.map((g,i)=>[g,F.filter(f=>f.g===i).reduce((a,f)=>a+COST[L[f.k]],0)]),mx=Math.max(1,...gs.map(x=>x[1])),base=gs.reduce((a,x)=>a+x[1],0)||1,ex=sp-base;
+ $('bars').innerHTML=[...gs,...(ex>0&&pairs(L).length?[['ค่าของหายาก',ex]]:[])].map(([a,v])=>`<div><span>${a}</span><span><i style="width:${v/mx*100}%"></i></span><span>${v}</span></div>`).join('');
+ const sn=Math.round(F.filter(f=>f.s).reduce((a,f)=>a+COST[L[f.k]],0)/base*100);
+ $('sph').textContent=sn>=50?'คุณเลือกจากสิ่งที่เห็นวันแรก':sn>=32?'คุณแบ่งใจไว้ทั้งสองฝั่ง':'คุณเลือกคนที่อยู่ด้วยทุกวัน';
+ $('split').innerHTML=`<span style="width:${sn}%">${sn}%</span><span style="width:${100-sn}%">${100-sn}%</span>`;
+ $('spt').textContent='สีแดงคือแต้มที่ลงกับสิ่งที่เห็นในเดตแรก เช่น หน้าตา การแต่งตัว เงิน มุกตลก สีเหลืองคือสิ่งที่รู้หลังคบกัน';
+ const q=R.lo.slice(0,3);$('fight').innerHTML=q.length?q.map(f=>`<li>${f.q}</li>`).join(''):'<li>เย็นนี้จะกินอะไร</li>';
+ try{localStorage.setItem('future-partner',JSON.stringify(S))}catch{}
+ window.claude?.hot?.snapshot?.(()=>S)}
+function set(o){H.push(JSON.stringify(S));if(H.length>60)H.shift();S={...S,...o};$('copied').textContent='';draw()}
+$('fs').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k,n=+b.dataset.n;if(S.L[k]!==n)set({last:k,L:{...S.L,[k]:n}})}};
+$('chips').onclick=e=>{const d=e.target.closest('button')?.dataset.d;if(d==='*')set({L:settle(S.L,[S.last])});else if(d)set({L:{...S.L,[d]:S.L[d]-1}})};
+$('pre').onclick=e=>{const p=e.target.closest('button')?.dataset.p;if(!p)return;if(p==='r')set({L:rnd(),nm:Math.random()*8|0,hair:Math.random()*5|0});else if(p==='m')set({L:mid()});else set({L:preset(PRE[p]),last:Object.keys(PRE[p][1])[0]})};
+$('undo').onclick=()=>{if(H.length){S=JSON.parse(H.pop());draw()}};
+$('see').onclick=()=>$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('rename').onclick=()=>set({nm:(S.nm+1)%8});
+$('g').onchange=e=>set({g:e.target.value,hair:e.target.value==='m'?1:3});
+for(const k of['hair','hc','tone'])$(k).onchange=e=>set({[k]:+e.target.value});
+$('age').oninput=e=>{S.age=+e.target.value;draw()};
+$('copy').onclick=async()=>{const R=sum(),t=`แฟนในอนาคตของฉัน: ${$('nm').textContent} (${$('job').textContent})\n${R.head}\n\nได้: ${R.hi.map(f=>f.hi).join(', ')||'ความพอดี'}\nแลกกับ: ${R.lo.map(f=>f.lo).join(', ')||'ความโดดเด่น'}`;try{await navigator.clipboard.writeText(t);$('copied').textContent='คัดลอกแล้ว'}catch{$('copied').textContent=t}};
+const start=d=>{if(ok(d))S=d;else try{const x=JSON.parse(localStorage.getItem('future-partner'));if(ok(x))S=x}catch{}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
